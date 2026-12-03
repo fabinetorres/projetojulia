@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privé · Lisboa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600;1,9..144,700&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: discreto, noturno, de luxo — poucas cores, detalhe fino, muito ar.
+   IDEA: um catálogo de hotel boutique à noite: cartões escuros com fio dourado.
+   PICTURE: grelha de perfis com galeria deslizante; retratos em gradiente quente.
+   COLOUR and TYPE: preto-azulado, cartão grafite, dourado champanhe; Fraunces + DM Sans.
+   LAYOUT: app no telemóvel (barra inferior), grelha larga com navegação no topo em ecrã grande. */
+:root{color-scheme:dark;
+  --bg:#0a0a0d;--bg2:#14141a;--card:#1a1a21;--input:#15151b;--bd:#2a2a33;--bd2:#1f1f27;
+  --gold:#c9a55a;--gold2:#e8cc88;--gold3:#a88945;--goldf:rgba(201,165,90,.14);--goldl:rgba(201,165,90,.4);
+  --ink:#f5efe2;--ink2:#b3aca0;--ink3:#7a7469;--rose:#d4604a;
+  --fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 var(--fb);overflow-x:clip}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.ico{display:inline-flex}
+
+/* top */
+.top{position:sticky;top:0;z-index:40;background:rgba(10,10,13,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--bd2)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;position:relative}
+.ib:hover{background:var(--goldf)}
+.brand{display:flex;align-items:center;gap:8px;font:700 26px/1 var(--fd);letter-spacing:.04em}
+.brand em{font-style:italic;color:var(--gold2);font-weight:600}
+.brand .mk{color:var(--gold)}
+.dnav{display:none;gap:26px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink2)}
+.dnav button:hover{color:var(--gold2)}
+.dact{display:flex;align-items:center;gap:6px}
+.pill{height:40px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.04em;display:none;align-items:center}
+.pill.gold{background:var(--gold);color:#1a1408}.pill.gold:hover{background:var(--gold2)}
+.pill.line{border:1px solid var(--bd)}.pill.line:hover{border-color:var(--goldl)}
+.search{display:flex;align-items:center;gap:10px;background:var(--input);border:1px solid var(--bd2);border-radius:999px;padding:0 16px;height:46px;margin:2px 0 12px}
+.search:focus-within{border-color:var(--goldl)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:500 16px var(--fb)}
+.search input::placeholder{color:var(--ink2)}
+.search .pin{color:var(--gold)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--bd2)}
+.tab{padding:13px 0;font-size:13px;letter-spacing:.2em;font-weight:700;color:var(--ink2);position:relative}
+.tab.on{color:var(--ink)}
+.tab.on::after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:var(--gold);border-radius:2px}
+
+/* stories */
+.stories{display:flex;gap:16px;padding:18px 0 6px;overflow-x:auto;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.ring{width:66px;height:66px;border-radius:50%;padding:2px;background:linear-gradient(140deg,var(--gold2),var(--gold),var(--gold3));position:relative}
+.ring>span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--bg)}
+.ring svg{width:100%;height:100%;display:block}
+.sbadge{position:absolute;bottom:-3px;right:-3px;background:var(--gold);color:#1a1408;font-size:8px;font-weight:800;letter-spacing:.08em;padding:2px 5px;border-radius:4px;border:2px solid var(--bg)}
+.sname{font-size:11px;font-weight:600;color:var(--ink2);max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* intro */
+.intro{display:grid;gap:18px;padding-top:14px}
+h1{margin:0;font:700 clamp(26px,4vw,44px)/1.08 var(--fd);text-wrap:balance}
+h1 em{font-style:italic;color:var(--gold2)}
+.sub{margin:8px 0 0;color:var(--ink2);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.prem{border-radius:16px;border:1px solid var(--goldl);background:linear-gradient(135deg,#14110a,#1f1709 60%,#271b08);padding:20px;position:relative;overflow:hidden}
+.prem::before{content:'';position:absolute;right:-40px;top:-50px;width:200px;height:200px;background:radial-gradient(circle,rgba(201,165,90,.22),transparent 65%)}
+.prem small{font-size:10px;letter-spacing:.3em;color:var(--gold2);font-weight:700}
+.prem h3{margin:6px 0 4px;font:italic 600 30px/1 var(--fd)}
+.prem p{margin:0 0 14px;font-size:13px;color:var(--ink2);max-width:260px}
+.cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.18em;font-weight:700;padding:11px 16px;border-radius:999px;text-transform:uppercase;position:relative}
+.cta:hover{background:var(--goldf)}
+
+/* chips + filter row */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:18px 0 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:10px 15px;border-radius:999px;border:1px solid var(--bd);font-size:12.5px;font-weight:600;white-space:nowrap;transition:.15s}
+.chip:hover{border-color:var(--goldl)}
+.chip.on{background:var(--goldf);border-color:var(--gold);color:var(--gold2)}
+.frow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-block:1px solid var(--bd2);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.frow>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px}
+.frow>button:not(:last-child){border-right:1px solid var(--bd2)}
+.frow>button:hover{color:var(--gold2)}
+.frow .n{background:var(--gold);color:#1a1408;border-radius:9px;font-size:10px;padding:1px 6px;letter-spacing:0}
+
+/* cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 0}
+.card{background:var(--card);border:1px solid var(--bd2);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--goldl)}
+.card.lux{border-color:var(--goldl);background:linear-gradient(180deg,#1c1810,var(--card) 30%)}
+.media{position:relative;aspect-ratio:4/5;background:#000}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>div{flex:0 0 100%;scroll-snap-align:start}
+.track svg,.ph svg{display:block;width:100%;height:100%}
+.otop{position:absolute;top:0;left:0;right:0;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+.otop>*{pointer-events:auto}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:9px;letter-spacing:.18em;font-weight:800;padding:5px 8px;border-radius:4px;text-transform:uppercase}
+.tag.lux{background:var(--gold);color:#1a1408}
+.tag.ver{background:rgba(70,150,100,.92);color:#fff}
+.tag.onl{background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.15);display:inline-flex;align-items:center;gap:4px}
+.tag.onl::before{content:'';width:6px;height:6px;background:#5ed18f;border-radius:50%}
+.fav{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);color:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+.fav.on{color:var(--gold2)}
+.fav:active{transform:scale(.9)}
+.dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;pointer-events:none}
+.dots i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);transition:.2s}
+.dots i.on{background:var(--gold);width:14px}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:inline-flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.card:hover .arr{opacity:1}.arr.l{left:8px}.arr.r{right:8px}
+@media(hover:none){.arr{display:none}}
+.cb{padding:14px 16px 16px}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.nm{font:700 24px/1.1 var(--fd);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nm small{font:600 13px var(--fb);color:var(--ink2)}
+.meta{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;font-weight:600;color:var(--ink2);flex-wrap:wrap}
+.loc{display:inline-flex;align-items:center;gap:4px;color:var(--ink)}
+.loc .ico,.st .ico{color:var(--gold2)}
+.st{display:inline-flex;align-items:center;gap:4px}.st b{color:var(--ink)}
+.pr{text-align:right;flex:none}
+.pr small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin-bottom:3px}
+.pr b{font:700 22px/1 var(--fd);color:var(--gold2);white-space:nowrap}
+.pr b span{font:600 11px var(--fb);color:var(--ink2);margin-left:2px}
+.desc{margin:10px 0 12px;font-size:13.5px;line-height:1.55;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ct{padding:10px 12px;border-radius:10px;background:var(--input);border:1px solid var(--bd2);display:flex;align-items:center;gap:12px;cursor:default}
+.ct.lk{background:linear-gradient(90deg,var(--input),rgba(201,165,90,.05));border-color:var(--goldl)}
+.ct .ph2{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.ct small{font-size:9px;letter-spacing:.2em;font-weight:700;color:var(--ink2);text-transform:uppercase}
+.ct.lk small{color:var(--gold2)}
+.num{font:600 14px var(--fm);color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;display:inline-flex;align-items:center;gap:4px;min-height:24px}
+.ct.lk .num{color:var(--ink2)}.ct.lk .num:hover{color:var(--gold2)}
+.cbtn{width:42px;height:42px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cbtn.wa{background:#25d366;color:#0a2410}.cbtn.wa:hover{background:#2bdf73}
+.cbtn.cp{border:1px solid var(--bd);color:var(--ink2)}.cbtn.cp:hover{color:var(--gold2);border-color:var(--goldl)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink2);padding:40px 10px;font-size:14px}
+.more{display:flex;justify-content:center;padding:6px 0 30px}
+.more button{height:46px;padding:0 26px;border-radius:999px;border:1px solid var(--goldl);color:var(--gold2);font-size:12px;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.more button:hover{background:var(--goldf)}
+.end{text-align:center;color:var(--ink3);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:0 0 30px}
+
+/* footer */
+footer{border-top:1px solid var(--bd2);padding:34px 0 120px;color:var(--ink2);font-size:13px}
+.fgrid{display:grid;gap:24px}
+footer h4{margin:0 0 10px;font:600 16px var(--fd);color:var(--ink)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer li button:hover{color:var(--gold2)}
+.legal{margin-top:26px;padding-top:18px;border-top:1px solid var(--bd2);font-size:12px;color:var(--ink3);display:grid;gap:6px}
+.legal b{color:var(--gold2);font-weight:700}
+
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(10,10,13,.94);backdrop-filter:blur(20px);border-top:1px solid var(--bd2);padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
+.ni{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink2);font-size:10px;letter-spacing:.12em;font-weight:700;padding:6px 0;text-transform:uppercase;position:relative}
+.ni.on{color:var(--gold2)}
+.ni.on::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--gold);border-radius:2px}
+.nb{position:absolute;top:0;left:calc(50% + 8px);height:15px;padding:0 5px;border-radius:8px;background:var(--rose);color:#fff;font-size:9px;display:inline-flex;align-items:center}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);display:none;animation:fade .2s}
+.ov.open{display:flex}
+@keyframes fade{from{opacity:0}}
+.drawer{width:86%;max-width:360px;height:100%;background:var(--bg);border-right:1px solid var(--goldl);display:flex;flex-direction:column;animation:din .3s cubic-bezier(.2,.8,.2,1);box-shadow:8px 0 40px rgba(0,0,0,.5)}
+@keyframes din{from{transform:translateX(-100%)}}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid var(--bd2)}
+.dbody{flex:1;overflow-y:auto}
+.dsec{border-bottom:1px solid var(--bd2)}
+.dsec.open{background:linear-gradient(180deg,var(--goldf),transparent)}
+.drow{display:flex;align-items:center;gap:14px;width:100%;padding:18px 20px;text-align:left;font-size:13px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+.drow span:nth-child(2){flex:1}
+.dsec.acc .drow{color:var(--gold2)}
+.dsec .kids{display:none;padding:0 20px 14px 56px}
+.dsec.open .kids{display:grid}
+.kid{display:flex;gap:10px;padding:11px 0;text-align:left;border-bottom:1px dashed var(--bd2)}
+.kid:last-child{border:0}
+.kid::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}
+.kid b{display:block;font-size:14px;font-weight:600}.kid small{color:var(--ink2);font-size:11.5px}
+.dlinks{padding:10px 20px;display:grid}
+.dlinks button{text-align:left;padding:13px 0;color:var(--ink2);border-bottom:1px solid var(--bd2);font-size:13.5px}
+.dlinks button:hover{color:var(--gold2)}
+.dfoot{padding:18px 20px 26px;border-top:1px solid var(--bd2);text-align:center}
+.dfoot p{margin:0 0 12px;font:600 16px var(--fd)}.dfoot em{color:var(--gold2)}
+.soc{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+.soc button{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);font-size:10px;font-weight:700}
+.soc button:hover{border-color:var(--gold);color:var(--gold2)}
+.ver{font:500 9.5px var(--fm);letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+
+.sheetov{align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg2);border-radius:24px 24px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--goldl);animation:sin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sin{from{transform:translateY(100%)}}
+.handle{width:40px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 14px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet h3{margin:0;font:700 24px var(--fd)}
+.sheet h3 em{color:var(--gold2)}
+.lbl{margin:18px 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.rr{display:flex;gap:10px;align-items:center}
+.rr input{flex:1;width:100%;height:46px;background:var(--input);border:1px solid var(--bd);border-radius:10px;padding:0 12px;font:500 16px var(--fb);color:var(--ink)}
+.wrapchips{display:flex;flex-wrap:wrap;gap:6px}
+.sact{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;height:48px;border-radius:10px;font-size:12px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.gh{border:1px solid var(--bd)}.btn.gh:hover{border-color:var(--goldl)}
+.btn.pr2{background:var(--gold);color:#1a1408}.btn.pr2:hover{background:var(--gold2)}
+.btn.wa{background:#25d366;color:#0a2410}
+.perks{background:rgba(201,165,90,.05);border:1px solid var(--bd2);border-radius:12px;padding:14px;display:grid;gap:10px;margin:16px 0}
+.perks div{display:flex;gap:10px;font-size:13px}
+.perks div::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold2);flex:none;margin-top:7px;box-shadow:0 0 0 3px var(--goldf)}
+.bell{width:76px;height:76px;border-radius:50%;padding:2px;background:linear-gradient(140deg,var(--gold2),var(--gold),var(--gold3));margin:10px auto 16px}
+.bell span{width:100%;height:100%;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;color:var(--gold2)}
+.center{text-align:center}
+.muted{color:var(--ink2);font-size:13.5px}
+.lnk{display:block;width:100%;height:42px;color:var(--ink2);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--gold2)}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab td{padding:12px 0;border-bottom:1px solid var(--bd2)}
+.ptab td:last-child{text-align:right;font:700 17px var(--fd);color:var(--gold2);white-space:nowrap}
+.ptab td.na{font:500 12px var(--fb);color:var(--ink3);text-decoration:line-through}
+.pays{display:flex;flex-wrap:wrap;gap:8px}
+.pays span{padding:8px 12px;border:1px solid var(--bd);border-radius:8px;font-size:12px;font-weight:700}
+.reason{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;text-align:left;font-size:14px}
+.reason.on{border-color:var(--gold);background:var(--goldf)}
+.reason i{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);flex:none}
+.reason.on i{border:5px solid var(--gold)}
+.rv{padding:14px 0;border-bottom:1px solid var(--bd2)}
+.rv header{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.rv header b{color:var(--ink)}
+.rv p{margin:0;font-size:14px;line-height:1.55}
+
+/* profile page */
+.prof{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;animation:fade .25s}
+.prof.open{display:block}
+.pgrid{max-width:1240px;margin:0 auto;display:grid}
+.phero{position:relative;aspect-ratio:4/5;max-height:72vh;width:100%;background:#000}
+.ptop{position:absolute;top:0;left:0;right:0;padding:14px;display:flex;justify-content:space-between;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent)}
+.glass{width:44px;height:44px;border-radius:50%;background:rgba(20,20,26,.6);backdrop-filter:blur(12px) saturate(180%);border:1px solid rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center}
+.glass.on{color:var(--gold2);border-color:var(--goldl)}
+.quote{position:absolute;left:14px;right:14px;bottom:38px;max-width:300px;padding:12px 14px;background:rgba(20,20,26,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:12px;font:italic 700 16px/1.3 var(--fd);z-index:2}
+.quote::before{content:'“';color:var(--gold2);font-size:26px;line-height:0;margin-right:4px}
+.pinfo{padding:20px 18px 120px}
+.pid{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.pid h2{margin:0;font:700 clamp(32px,5vw,46px)/1.05 var(--fd);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pid h2 small{font:600 15px var(--fb);color:var(--ink2)}
+.badges{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.qcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.qc{text-align:left;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+.qc:hover{border-color:var(--goldl)}
+.qc small{display:block;font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--gold2)}
+.qc b{display:block;font:700 20px/1.2 var(--fd);margin-top:6px}
+.qc span{font-size:12px;color:var(--ink2)}
+.psec{margin-top:26px}
+.psec h4{margin:0 0 10px;font:700 21px var(--fd)}
+.psec h4 em{color:var(--gold2)}
+.psec>p{margin:0;color:var(--ink2);font-size:15px;line-height:1.65;max-width:62ch}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd2);border:1px solid var(--bd2);border-radius:12px;overflow:hidden}
+.kv div{background:var(--card);padding:12px 14px}
+.kv small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.kv b{font-size:14px;font-weight:600}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+.svc span{padding:9px 13px;border-radius:999px;border:1px solid var(--goldl);background:var(--goldf);font-size:12.5px;font-weight:600;color:var(--gold2)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal div{aspect-ratio:3/4;border-radius:8px;overflow:hidden}
+.prompt{margin-top:16px;padding:16px;border-radius:12px;border:1px dashed var(--goldl);text-align:center;font-size:14px}
+.prompt em{font:italic 700 16px var(--fd);color:var(--gold2)}
+.prompt button{color:var(--gold2);text-decoration:underline;font-weight:700}
+.report{margin-top:26px;display:inline-flex;align-items:center;gap:8px;color:var(--ink3);font-size:13px}
+.report:hover{color:var(--rose)}
+.pfoot{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(10,10,13,.95);backdrop-filter:blur(18px);border-top:1px solid var(--goldl);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:none}
+.prof.open~.pfoot{display:block}
+.pfi{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.pfi .pr{text-align:left;flex:1}
+.pfi .btn{flex:none;padding:0 18px}
+
+.gate{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 30%,#1f1709,#0a0a0d 60%);display:flex;align-items:center;justify-content:center;padding:24px}
+.gate.hide{display:none}
+.gbox{max-width:420px;text-align:center}
+.gbox .brand{justify-content:center;font-size:40px;margin-bottom:22px}
+.gbox h2{margin:0 0 10px;font:700 26px/1.2 var(--fd)}
+.gbox p{color:var(--ink2);font-size:14px;margin:0 0 24px}
+.gbox .btn{width:100%;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--bg2);border:1px solid var(--goldl);color:var(--ink);padding:12px 18px;border-radius:12px;font-size:13.5px;z-index:99;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.demo{font-size:11px;color:var(--ink3);text-align:center;padding-bottom:6px}
+
+.tag.dst{background:rgba(0,0,0,.55);color:var(--gold2);border:1px solid var(--gold)}
+.sec{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--bd2);padding:8px 0 10px}
+.sec h2{margin:0;font:700 21px var(--fd)}.sec h2 em{color:var(--gold2)}
+.sec small{font-size:11.5px;color:var(--ink3)}
+.promo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left;padding:18px 20px;border-radius:16px;border:1px dashed var(--goldl);background:linear-gradient(90deg,rgba(201,165,90,.08),transparent)}
+.promo b{display:block;font:700 19px var(--fd)}.promo span{font-size:13px;color:var(--ink2)}
+.promo i{font-style:normal;flex:none;height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#1a1408;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center}
+.pl{padding:16px 18px 60px;max-width:1100px}
+.plhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.lead{color:var(--ink2);font-size:16px;max-width:60ch;margin:10px 0 22px}
+.bund{display:flex;gap:6px;padding:4px;border:1px solid var(--bd);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.bund button{flex:none;height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.bund button.on{background:var(--gold);color:#1a1408}
+.bund button s{text-decoration:none;font-size:10.5px;margin-left:5px;opacity:.85}
+.plans{display:grid;gap:18px;margin-top:24px}
+.plan{position:relative;border:1px solid var(--bd);border-radius:18px;background:var(--card);padding:22px 20px;display:flex;flex-direction:column}
+.plan.best{border-color:var(--gold);background:linear-gradient(180deg,#221b0e,var(--card) 45%);box-shadow:0 20px 60px rgba(201,165,90,.08)}
+.plan .rib{position:absolute;top:-11px;left:20px;background:var(--gold);color:#1a1408;font-size:10px;font-weight:800;letter-spacing:.16em;padding:4px 10px;border-radius:6px;text-transform:uppercase}
+.plan h3{margin:0;font:700 26px var(--fd)}.plan h3 em{color:var(--gold2)}
+.plan .pos{font-size:12px;color:var(--gold2);font-weight:700;letter-spacing:.06em;margin-top:2px}
+.pp{margin:16px 0 2px;font:700 40px/1 var(--fd);color:var(--ink);white-space:nowrap}.pp span{font:600 14px var(--fb);color:var(--ink2)}
+.pp del{font:600 15px var(--fb);color:var(--ink3);margin-right:6px}
+.bill{font-size:12.5px;color:var(--ink2);min-height:19px}
+.feat{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:9px;font-size:14px;flex:1;align-content:start}
+.feat li{display:flex;gap:10px}.feat li::before{content:'';width:16px;height:16px;flex:none;margin-top:3px;border-radius:50%;background:var(--goldf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8cc88' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.feat li.no{color:var(--ink3)}.feat li.no::before{background:none;border:1px solid var(--bd)}
+.plan .btn{flex:none;width:100%}
+.how{display:grid;gap:14px;margin-top:34px}
+.box{border:1px solid var(--bd2);border-radius:16px;padding:20px;background:var(--bg2)}
+.box h4{margin:0 0 12px;font:700 20px var(--fd)}.box h4 em{color:var(--gold2)}
+.rank{display:grid;gap:10px;counter-reset:r}
+.rank div{display:flex;gap:12px;font-size:14px;color:var(--ink2)}.rank b{color:var(--ink)}
+.rank div::before{counter-increment:r;content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--goldl);color:var(--gold2);font:700 13px var(--fd);display:flex;align-items:center;justify-content:center}
+.meter{height:8px;border-radius:4px;background:var(--bd2);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2))}
+.prev{max-width:320px}.prev .media{aspect-ratio:4/3}
+.faq details{border-bottom:1px solid var(--bd2);padding:14px 0}.faq summary{cursor:pointer;font-weight:700;font-size:15px}.faq p{margin:8px 0 0;color:var(--ink2);font-size:14px}
+.sumr{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd2);font-size:14px}.sumr b{text-align:right}
+.sumr.tot{border:0;font-size:16px}.sumr.tot b{font:700 24px var(--fd);color:var(--gold2);white-space:nowrap}
+.pays.sel button{padding:10px 14px;border:1px solid var(--bd);border-radius:8px;font-size:13px;font-weight:700}.pays.sel button.on{border-color:var(--gold);background:var(--goldf);color:var(--gold2)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--ink2)}.chk input{width:18px;height:18px;margin-top:2px;accent-color:#c9a55a;flex:none}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}.how{grid-template-columns:1.3fr 1fr}}
+@media(min-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){
+  .dnav,.pill{display:flex}.menu-b{display:none}
+  .bnav{display:none}footer{padding-bottom:40px}.toast{bottom:30px}
+  .searchwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:center}
+  .search{margin:0 0 12px}
+  .intro{grid-template-columns:minmax(0,1fr) 400px;align-items:center;padding-top:20px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+  .fgrid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:24px 24px 0}
+  .phero{position:sticky;top:24px;border-radius:20px;overflow:hidden;max-height:calc(100vh - 140px)}
+  .pinfo{padding:10px 0 130px}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .sheetov{align-items:center}.sheet{border-radius:20px;border:1px solid var(--goldl)}.handle{display:none}
+}
+@media(max-width:420px){.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gbox">
+    <div class="brand"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div>
+    <h2 id="gt">Conteúdo exclusivo para maiores de 18 anos</h2>
+    <p>Este site contém anúncios de acompanhantes adultas. Ao entrar, confirma que tem 18 anos ou mais e aceita os Termos de utilização e a Política de privacidade.</p>
+    <button class="btn pr2" id="g-yes">Tenho 18 anos ou mais · Entrar</button>
+    <button class="btn gh" id="g-no">Sair</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <button class="ib menu-b" data-act="menu" aria-label="Menu" data-i="menu"></button>
+      <div class="brand"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div>
+      <nav class="dnav" aria-label="Principal">
+        <button data-act="home">Modelos</button>
+        <button data-act="reviews">Avaliações</button>
+        <button data-act="plans">Anuncie</button>
+        <button data-act="about">Sobre</button>
+      </nav>
+      <div class="dact">
+        <button class="pill line" data-act="menu">Entrar</button>
+        <button class="pill gold" data-act="signup">Registe-se grátis</button>
+        <button class="ib" data-act="notif" aria-label="Notificações" data-i="bell"></button>
+      </div>
+    </div>
+    <div class="searchwrap">
+      <label class="search"><span class="pin" data-i="pin"></span><input id="q" type="search" placeholder="Lisboa — pesquise por nome ou freguesia…" autocomplete="off"><span data-i="search"></span></label>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="mulheres" role="tab">MULHERES</button>
+        <button class="tab" data-tab="trans" role="tab">TRANS</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="stories" id="stories"></div>
+  <section class="intro">
+    <div>
+      <h1>Acompanhantes <em>em Lisboa</em></h1>
+      <p class="sub" id="count"></p>
+    </div>
+    <div class="prem">
+      <small>PRIVÉ · LUXO</small>
+      <h3>Perfis curados</h3>
+      <p>Os perfis de maior destaque e sofisticação, selecionados a dedo para si.</p>
+      <button class="cta" data-act="luxo">Conheça os perfis <span data-i="chev"></span></button>
+    </div>
+  </section>
+  <div class="chips" id="chips"></div>
+  <div class="frow">
+    <button data-act="filters"><span data-i="filters"></span> Filtros <span class="n" id="fn" hidden></span></button>
+    <button data-act="online"><span data-i="dot"></span> <span id="onl">Online</span></button>
+    <button data-act="sort"><span id="sortl">Recentes</span> <span data-i="down"></span></button>
+  </div>
+  <section class="cards" id="cards" aria-live="polite"></section>
+  <div class="more" id="more"></div>
+  <p class="demo">Perfis, preços, avaliações e números desta página são dados de demonstração.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand" style="font-size:24px;margin-bottom:10px"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div>
+        <p style="margin:0;max-width:34ch">Plataforma de anúncios de acompanhantes independentes em Lisboa e Cascais. Feito com discrição.</p>
+      </div>
+      <div><h4>Clientes</h4><ul><li><button data-act="signup">Criar conta</button></li><li><button data-act="reviews">Avaliações</button></li><li><button data-act="notif">Alertas de novos perfis</button></li></ul></div>
+      <div><h4>Anunciantes</h4><ul><li><button data-act="plans">Anuncie no Privé</button></li><li><button data-act="verify">Como verificamos</button></li><li><button data-act="support">Suporte e ajuda</button></li></ul></div>
+      <div><h4>Segurança</h4><ul><li><button data-act="report">Denunciar abuso</button></li><li><button data-act="terms">Termos e privacidade</button></li></ul></div>
+    </div>
+    <div class="legal">
+      <span><b>Apenas maiores de 18 anos.</b> Todos os anunciantes passam por verificação de idade e identidade antes de publicar.</span>
+      <span>Em caso de perigo imediato, ligue 112. © 2026 Privé · v1.0</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="Navegação">
+  <button class="ni" data-act="signup"><span data-i="user"></span>Registo</button>
+  <button class="ni on" data-act="home"><span data-i="grid"></span>Modelos</button>
+  <button class="ni" data-act="reviews"><span data-i="star"></span>Avaliações<span class="nb">+99</span></button>
+</nav>
+
+<section class="prof" id="prof" aria-label="Perfil"></section>
+<div class="pfoot" id="pfoot"></div>
+<section class="prof" id="plans" aria-label="Planos para anunciantes"><div class="wrap pl">
+  <div class="plhead"><button class="glass" data-act="back" aria-label="Voltar" data-i="left"></button><div class="brand" style="font-size:22px"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div><span style="width:44px"></span></div>
+  <h1>Fique no <em>topo</em> de Lisboa</h1>
+  <p class="lead">Subscrição mensal para anunciantes. Quanto mais alto o plano, mais acima aparece o seu perfil. Sem fidelização: cancele quando quiser.</p>
+  <div class="bund" id="bund" role="radiogroup" aria-label="Período"></div>
+  <div class="plans" id="plancards"></div>
+  <div class="how">
+    <div class="box"><h4>Como é definida a <em>ordem</em></h4><div class="rank">
+      <div><span><b>Topo</b> — primeiras posições da lista, destaques redondos no cimo da página e banner “Perfis curados”.</span></div>
+      <div><span><b>Destaque</b> — logo abaixo do Topo e acima de todos os perfis gratuitos.</span></div>
+      <div><span><b>Grátis</b> — lista geral, por ordem de publicação.</span></div>
+      <div><span>Dentro de cada plano a ordem roda a cada hora, para que todas as subscritoras tenham a mesma exposição.</span></div></div>
+      <p class="muted" style="margin:16px 0 0">Lugares no Topo em Lisboa: <b style="color:var(--ink)">7 de 10 ocupados</b></p><div class="meter"><i style="width:70%"></i></div>
+    </div>
+    <div class="box"><h4>O seu <em>cartão</em></h4><div class="prev" id="prevcard"></div></div>
+  </div>
+  <div class="box faq" style="margin-top:14px"><h4>Perguntas <em>frequentes</em></h4>
+    <details><summary>Como é cobrada a subscrição?</summary><p>Por MB WAY, cartão ou referência Multibanco, no início de cada período. A renovação é automática e pode ser desligada a qualquer momento na área de anunciante.</p></details>
+    <details><summary>Posso mudar de plano?</summary><p>Sim. Ao subir de plano paga apenas a diferença proporcional; ao descer, a mudança entra no período seguinte.</p></details>
+    <details><summary>Preciso de verificação para subscrever?</summary><p>Sim. Todos os planos, incluindo o grátis, exigem verificação de idade e identidade antes de o perfil ficar visível.</p></details>
+    <details><summary>O Privé fica com parte do que recebo dos clientes?</summary><p>Não. Paga apenas a subscrição do anúncio. O contacto e os pagamentos dos clientes são sempre diretos consigo.</p></details>
+  </div>
+  <p class="demo" style="margin-top:20px">Preços dos planos meramente ilustrativos.</p>
+</div></section>
+
+<div class="ov" id="drawer"><aside class="drawer" aria-label="Menu">
+  <div class="dh"><button class="ib" data-act="close" aria-label="Fechar" data-i="x"></button><div class="brand" style="font-size:22px"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div><span style="width:44px"></span></div>
+  <div class="dbody">
+    <div class="dsec acc open"><button class="drow" data-act="dsec"><span data-i="user"></span><span>Registe-se grátis</span><span data-i="down"></span></button>
+      <div class="kids"><button class="kid" data-act="signup"><span><b>Como cliente</b><small>Guarde favoritas, avalie e receba alertas</small></span></button><button class="kid" data-act="plans"><span><b>Como acompanhante</b><small>Crie o seu perfil e seja descoberta</small></span></button></div></div>
+    <div class="dsec"><button class="drow" data-act="dsec"><span data-i="login"></span><span>Login</span><span data-i="down"></span></button>
+      <div class="kids"><button class="kid" data-act="login"><span><b>Entrar como cliente</b></span></button><button class="kid" data-act="login"><span><b>Entrar como acompanhante</b></span></button></div></div>
+    <div class="dlinks"><button data-act="about">Sobre o Privé</button><button data-act="plans">Anuncie no Privé</button><button data-act="verify">Como verificamos os perfis</button><button data-act="support">Suporte e ajuda</button><button data-act="terms">Termos e privacidade</button></div>
+  </div>
+  <div class="dfoot"><p>Siga o <em>Privé</em></p><div class="soc"><button>IG</button><button>TT</button><button>X</button><button>TG</button></div><div class="ver">v1.0 · feito com discrição em Lisboa</div></div>
+</aside></div>
+
+<div class="ov sheetov" id="sheetov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const IC={
+menu:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+bell:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 4 2 5 2 7H4c0-2 2-3 2-7z"/><path d="M10 21a2 2 0 004 0"/></svg>',
+search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-8 8-13a8 8 0 10-16 0c0 5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>',
+star:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 .5-5.5 4.7 1.8 7-6.3-4-6.3 4 1.8-7L2 9.5 9 9z"/></svg>',
+heart:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9-9.5C1 5 8 2 12 7c4-5 11-2 9 4.5C19 16.5 12 21 12 21z"/></svg>',
+heartf:'<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9-9.5C1 5 8 2 12 7c4-5 11-2 9 4.5C19 16.5 12 21 12 21z"/></svg>',
+chev:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+left:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>',
+down:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+filters:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+dot:'<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#5ed18f"/></svg>',
+user:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>',
+grid:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+login:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>',
+x:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M6 18L18 6"/></svg>',
+wa:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 00-7.7 13.7L3 21l4.5-1.2A9 9 0 1012 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 01-2.6-2.6l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>',
+copy:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>',
+lock:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+phone:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>',
+share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 11l8-4M8 13l8 4"/></svg>',
+flag:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+mark:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l9 10-9 10-9-10z"/><path d="M12 7l4.5 5L12 17l-4.5-5z" fill="currentColor" opacity=".35"/></svg>'
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fill=root=>root.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=IC[e.dataset.i]||'';e.classList.add('ico')});
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const M=[
+['helena','Helena',26,1,1,1,'Chiado','Lisboa',300,4.9,87,6,['#3b2418','#7a4a2c','#c08a5c'],'Companhia refinada para jantares, eventos e momentos discretos. Atendimento exclusivo com hora marcada.','Atendimento exclusivo. Discrição absoluta.','Português, Inglês, Espanhol'],
+['antonella','Antonella',25,1,0,1,'Príncipe Real','Lisboa',180,4.7,42,5,['#2a2540','#5a3f7a','#a07ec0'],'Estilo natural, sorriso fácil e boa conversa. Ambiente reservado em zona central.','Espontânea, leve, presente.','Português, Inglês'],
+['sofia','Sofia',29,1,1,0,'Avenidas Novas','Lisboa',450,5.0,124,8,['#1a1a24','#3a3a4a','#9a8a76'],'Modelo internacional, fluente em quatro idiomas. Disponível para viagens com marcação prévia.','Modelo internacional · pelas viagens.','Português, Inglês, Francês, Italiano'],
+['marina','Marina',24,0,0,1,'Lapa','Lisboa',150,4.5,18,4,['#3a1f2a','#7a3a4a','#c07a8a'],'Bem-disposta e sem pressa. Adoro conhecer pessoas novas e boas conversas.','Sem pressa, com cumplicidade.','Português'],
+['bianca','Bianca',31,1,1,1,'Estrela','Lisboa',350,4.8,96,7,['#2a1a1a','#5a3a3a','#b08a76'],'Ex-bailarina, postura impecável. Acompanhamento social de alto padrão.','Postura impecável. Presença marcante.','Português, Inglês'],
+['julia','Júlia',27,1,0,0,'Bairro Alto','Lisboa',220,4.6,54,5,['#1f2a2a','#3a5a5a','#7aa0a0'],'Espírito livre e conversa inteligente. Encontros descontraídos com um toque de sofisticação.','Mente aberta. Conversa boa.','Português, Inglês'],
+['larissa','Larissa',25,0,0,1,'Alfama','Lisboa',140,4.4,22,4,['#2a2a1a','#5a5a3a','#a0a070'],'Boémia, adoro música ao vivo e bons cocktails. Companhia perfeita para uma noite diferente.','Boémia lisboeta. Cocktails na medida.','Português, Espanhol'],
+['camila','Camila',28,1,1,1,'Belém','Lisboa',280,4.9,71,6,['#1a2440','#3a4a7a','#7a8ec0'],'Elegância natural e atenção aos detalhes, para clientes exigentes.','Elegância natural. Tempo de qualidade.','Português, Inglês'],
+['rafaela','Rafaela',33,1,0,0,'Restelo','Lisboa',200,4.7,63,5,['#2a1f1a','#5a4030','#b08a66'],'Maturidade, conversa inteligente e presença marcante. Hora marcada com flexibilidade.','Maturidade que faz diferença.','Português, Francês'],
+['isabela','Isabela',24,0,0,1,'Parque das Nações','Lisboa',130,4.3,11,3,['#3a2a1a','#7a5a30','#c0a070'],'Animada e cheia de energia. Ideal para eventos e saídas descontraídas.','Energia, sorriso e disposição.','Português'],
+['valentina','Valentina',30,1,1,1,'Estoril','Cascais',500,5.0,142,9,['#14141a','#2a2a40','#7a7a96'],'Presença internacional. Apenas clientes verificados na plataforma.','Apenas por indicação.','Português, Inglês, Francês'],
+['leticia','Letícia',26,1,0,0,'Cascais','Cascais',170,4.6,38,5,['#2a1a2a','#5a3a5a','#a070a0'],'Simpática e atenciosa. Crio uma atmosfera tranquila, com tempo e respeito.','Ligação verdadeira, sem pressa.','Português, Inglês']
+].map((r,i)=>({id:r[0],name:r[1],age:r[2],verified:!!r[3],lux:!!r[4],online:!!r[5],hood:r[6],city:r[7],price:r[8],rating:r[9],reviews:r[10],photos:r[11],pal:r[12],desc:r[13],tag:r[14],langs:r[15],sil:i%3,order:i,
+ phone:'+351 9'+(10+i*7%80)+' '+String(100+i*73%900)+' '+String(200+i*41%700)}));
+const PLAN={helena:'topo',sofia:'topo',bianca:'topo',camila:'topo',valentina:'topo',antonella:'destaque',julia:'destaque',rafaela:'destaque',leticia:'destaque'};
+M.forEach(m=>{m.plan=PLAN[m.id]||'gratis';m.lux=m.plan==='topo'});
+const TIER={topo:0,destaque:1,gratis:2};
+const PLANS=[{id:'gratis',name:'Grátis',price:0,pos:'Lista geral',f:['Perfil verificado na lista geral','Até 4 fotos','Contacto por WhatsApp e telefone'],no:['Prioridade na lista','Selo no cartão','Estatísticas de visitas']},{id:'destaque',name:'Destaque',price:49,pos:'Acima de todos os perfis grátis',f:['Aparece antes de todos os perfis grátis','Selo “Destaque” no cartão','Até 12 fotos','Estatísticas de visitas e contactos'],no:['Destaques no cimo da página']},{id:'topo',name:'Topo',price:99,pos:'Primeiras posições',best:1,f:['Primeiras posições da lista','Destaque redondo no cimo da página','Entrada no banner “Perfis curados”','Selo “Topo” e moldura dourada','Fotos ilimitadas','Apoio prioritário']}];
+const BUND=[[1,'Mensal',0],[3,'3 meses',.1],[6,'6 meses',.15],[12,'12 meses',.25]];
+const HOODS=[...new Set(M.map(m=>m.hood))];
+const REV=[['M.S.','há 2 semanas',5,'Encontro impecável. Pontual, conversa ótima e atenção total ao detalhe.'],['R.A.','há 1 mês',5,'Discrição absoluta. Recomendo sem reservas.'],['F.L.','há 2 meses',4,'Muito profissional e simpática. Local bem localizado.']];
+const SORTS=['Destaques','Recentes','Avaliação','Menor preço','Maior preço'];
+const CHIPS=[['p1','Até €200'],['p2','€200–€350'],['p3','€350+'],['ver','Verificadas'],['rev','Com avaliações'],['a20','20–29 anos'],['a30','30+ anos'],['top','Em destaque']];
+const DEF={min:0,max:5000,amin:18,amax:60,hoods:[]};
+const S={bund:0,pick:'topo',pay:'MB WAY',tab:'mulheres',q:'',chips:new Set(),sort:0,online:false,f:{...DEF,hoods:[]},favs:new Set(store.get('prive.favs',['helena'])),shown:12,phone:{}};
+const eur=n=>'€'+n.toLocaleString('pt-PT');
+
+function ph(m,seed,k){
+  const id='g'+k+m.id+seed,[a,b,c]=m.pal,ang=[0,30,60,90,120][seed%5],lx=30+(seed*17)%40,v=(m.sil+seed)%3;
+  const body=['M28 125 C 28 92, 38 76, 50 76 C 62 76, 72 92, 72 125 Z','M30 125 C 32 90, 42 74, 50 74 C 58 74, 68 90, 70 125 Z','M32 125 C 34 95, 42 78, 50 78 C 58 78, 66 95, 68 125 Z'][v];
+  const hy=[60,58,62][v];
+  return `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" gradientTransform="rotate(${ang} .5 .5)"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient><radialGradient id="${id}l" cx="${lx}%" cy="25%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="125" fill="url(#${id})"/><rect width="100" height="125" fill="url(#${id}l)"/><g fill="#000" opacity=".38"><ellipse cx="50" cy="${hy-12}" rx="12.5" ry="15"/><path d="${body}"/></g></svg>`;
+}
+
+function list(){
+  let L=S.tab==='trans'?[]:[...M];
+  const q=S.q.trim().toLowerCase();
+  if(q)L=L.filter(m=>(m.name+' '+m.hood+' '+m.city).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q.normalize('NFD').replace(/[̀-ͯ]/g,'')));
+  const c=S.chips;
+  if(c.has('p1'))L=L.filter(m=>m.price<=200);
+  if(c.has('p2'))L=L.filter(m=>m.price>200&&m.price<=350);
+  if(c.has('p3'))L=L.filter(m=>m.price>350);
+  if(c.has('ver'))L=L.filter(m=>m.verified);
+  if(c.has('rev'))L=L.filter(m=>m.reviews>20);
+  if(c.has('a20'))L=L.filter(m=>m.age<30);
+  if(c.has('a30'))L=L.filter(m=>m.age>=30);
+  if(c.has('top'))L=L.filter(m=>m.plan!=='gratis');
+  if(S.online)L=L.filter(m=>m.online);
+  const f=S.f;L=L.filter(m=>m.price>=f.min&&m.price<=f.max&&m.age>=f.amin&&m.age<=f.amax&&(!f.hoods.length||f.hoods.includes(m.hood)));
+  const s=SORTS[S.sort];
+  if(s==='Destaques')L.sort((a,b)=>TIER[a.plan]-TIER[b.plan]||a.order-b.order);
+  else if(s==='Avaliação')L.sort((a,b)=>b.rating-a.rating||b.reviews-a.reviews);
+  else if(s==='Menor preço')L.sort((a,b)=>a.price-b.price);
+  else if(s==='Maior preço')L.sort((a,b)=>b.price-a.price);
+  return L;
+}
+
+function contact(m){
+  const st=S.phone[m.id]||'lk',open=st!=='lk';
+  const masked=m.phone.slice(0,7)+'•• ••• '+m.phone.slice(-3);
+  return `<div class="ct ${open?'':'lk'}" data-stop="1"><div class="ph2"><small>${st==='cp'?'Copiado!':open?'Telefone':'Ver número'}</small><button class="num" data-act="reveal" data-id="${m.id}" ${open?'disabled':''}>${open?m.phone:'<span data-i="lock"></span>'+masked}</button></div><button class="cbtn wa" data-act="wa" data-id="${m.id}" aria-label="Falar no WhatsApp" data-i="wa"></button><button class="cbtn cp" data-act="copy" data-id="${m.id}" aria-label="Copiar número" data-i="copy"></button></div>`;
+}
+
+const tierTag=m=>m.plan==='topo'?'<span class="tag lux">Topo</span>':m.plan==='destaque'?'<span class="tag dst">Destaque</span>':'';
+function card(m){
+  const fav=S.favs.has(m.id);
+  return `<article class="card ${m.lux?'lux':''}" data-open="${m.id}" tabindex="0" aria-label="${esc(m.name)}, ${m.age} anos, ${esc(m.hood)}">
+  <div class="media"><div class="track" data-id="${m.id}">${Array.from({length:m.photos},(_,i)=>`<div>${ph(m,i,'c')}</div>`).join('')}</div>
+   <div class="otop"><div class="tags">${tierTag(m)}${m.verified?'<span class="tag ver">Verificada</span>':''}${m.online?'<span class="tag onl">Online</span>':''}</div><button class="fav ${fav?'on':''}" data-act="fav" data-id="${m.id}" aria-label="Favoritar" aria-pressed="${fav}">${fav?IC.heartf:IC.heart}</button></div>
+   <div class="dots">${Array.from({length:m.photos},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+   <button class="arr l" data-act="prev" aria-label="Foto anterior">${IC.left}</button><button class="arr r" data-act="next" aria-label="Foto seguinte">${IC.chev}</button></div>
+  <div class="cb"><div class="ch"><div><div class="nm">${esc(m.name)}<small>${m.age} anos</small></div><div class="meta"><span class="loc">${IC.pin.replace('width="15" height="15"','width="12" height="12"')} ${esc(m.hood)}</span><span style="color:var(--ink3)">·</span><span class="st"><span class="ico">${IC.star}</span><b>${m.rating.toFixed(1)}</b>(${m.reviews})</span></div></div>
+   <div class="pr"><small>A partir de</small><b>${eur(m.price)}<span>/h</span></b></div></div>
+   <p class="desc">${esc(m.desc)}</p>${contact(m)}</div></article>`;
+}
+
+const SEC={topo:['No <em>topo</em>','Posições pagas pelas anunciantes'],destaque:['Em <em>destaque</em>','Posições pagas pelas anunciantes'],gratis:['Todos os <em>perfis</em>','Por ordem de publicação']};
+function withSections(arr){
+  if(SORTS[S.sort]!=='Destaques')return arr.map(card).join('')+promo();
+  let out='',last=null;
+  arr.forEach(m=>{if(m.plan!==last){if(m.plan==='gratis')out+=promo();out+=`<div class="sec"><h2>${SEC[m.plan][0]}</h2><small>${SEC[m.plan][1]}</small></div>`;last=m.plan}out+=card(m)});
+  return last==='gratis'?out:out+promo();
+}
+const promo=()=>`<button class="promo" data-act="plans"><span><b>É acompanhante? Fique no topo.</b><span>Planos a partir de €49/mês · sem fidelização</span></span><i>Ver planos</i></button>`;
+function render(){
+  const L=list(),shown=L.slice(0,S.shown);
+  $('#count').textContent=`${L.length} ${L.length===1?'perfil':'perfis'} · ordenado por ${SORTS[S.sort].toLowerCase()}`;
+  $('#sortl').textContent=SORTS[S.sort];
+  $('#onl').textContent=S.online?'Só online':'Online';
+  const nf=(S.f.min!==DEF.min||S.f.max!==DEF.max)+(S.f.amin!==DEF.amin||S.f.amax!==DEF.amax)+S.f.hoods.length;
+  $('#fn').hidden=!nf;$('#fn').textContent=nf;
+  $('#chips').innerHTML=CHIPS.map(([k,l])=>`<button class="chip ${S.chips.has(k)?'on':''}" data-chip="${k}" aria-pressed="${S.chips.has(k)}">${l}</button>`).join('');
+  $('#cards').innerHTML=shown.length?withSections(shown):`<div class="empty">${S.tab==='trans'?'Ainda não há perfis nesta categoria em Lisboa.':'Não foi encontrado nenhum perfil com estes filtros.'}<br><button class="lnk" data-act="clear">Limpar filtros</button></div>`;
+  $('#more').innerHTML=L.length>S.shown?`<button data-act="more">Ver mais perfis (${L.length-S.shown})</button>`:'';
+  fill($('#cards'));
+}
+
+function stories(){
+  const top=M.filter(m=>m.plan==='topo');
+  $('#stories').innerHTML=`<button class="story" data-act="hot"><span class="ring"><span>${ph({id:'hot',pal:['#c9a55a','#7a5a30','#e8cc88'],sil:0},0,'s')}</span><b class="sbadge">TOP</b></span><span class="sname">Em alta</span></button>`+top.map(m=>`<button class="story" data-open="${m.id}"><span class="ring"><span>${ph(m,0,'s')}</span></span><span class="sname">${esc(m.name)}</span></button>`).join('');
+}
+
+/* sheets */
+const sov=$('#sheetov'),sh=$('#sheet');let lastFocus=null;
+function sheet(html){lastFocus=document.activeElement;sh.innerHTML='<div class="handle"></div>'+html;fill(sh);sov.classList.add('open');document.body.classList.add('lock');setTimeout(()=>sh.querySelector('button,input')?.focus(),50)}
+function closeSheet(){sov.classList.remove('open');if(!$('#prof').classList.contains('open'))document.body.classList.remove('lock');lastFocus?.focus?.()}
+const head=t=>`<div class="sh"><h3>${t}</h3><button class="ib" data-act="sclose" aria-label="Fechar" data-i="x"></button></div>`;
+let toastT;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2400)}
+
+function filterSheet(){
+  const f=S.f;
+  sheet(head('Filtros')+`<div class="lbl">Faixa de preço por hora (€)</div><div class="rr"><input id="fmin" type="number" inputmode="numeric" value="${f.min}" aria-label="Preço mínimo"><span style="color:var(--ink3)">—</span><input id="fmax" type="number" inputmode="numeric" value="${f.max}" aria-label="Preço máximo"></div>
+  <div class="lbl">Idade</div><div class="rr"><input id="amin" type="number" min="18" value="${f.amin}" aria-label="Idade mínima"><span style="color:var(--ink3)">—</span><input id="amax" type="number" value="${f.amax}" aria-label="Idade máxima"></div>
+  <div class="lbl">Freguesias</div><div class="wrapchips">${HOODS.map(h=>`<button class="chip ${f.hoods.includes(h)?'on':''}" data-hood="${esc(h)}">${esc(h)}</button>`).join('')}</div>
+  <div class="sact"><button class="btn gh" data-act="freset">Limpar</button><button class="btn pr2" data-act="fapply">Aplicar</button></div>`);
+}
+function readFilters(){
+  const n=(id,d)=>{const v=parseInt($(id).value,10);return isNaN(v)?d:v};
+  S.f={min:n('#fmin',0),max:n('#fmax',5000),amin:Math.max(18,n('#amin',18)),amax:n('#amax',60),hoods:[...sh.querySelectorAll('[data-hood].on')].map(b=>b.dataset.hood)};
+}
+function notifSheet(){sheet(head('Notificações')+`<div class="bell"><span data-i="bell"></span></div><h3 class="center" style="font-size:22px">Nenhuma notificação ainda</h3><p class="center muted">Crie a sua conta para receber alertas sobre novos perfis, mensagens e avaliações.</p><div class="perks"><div>Guarde os seus perfis favoritos</div><div>Receba alertas quando alguém novo entrar em Lisboa</div><div>Avaliações verificadas e histórico privado</div></div><button class="btn pr2" style="width:100%" data-act="signup"><span data-i="user"></span>Registe-se grátis</button><button class="lnk" data-act="login">Já tem conta? Entrar</button><p class="center ver" style="margin:8px 0 0">Leva menos de 30 segundos · 100% anónimo</p>`)}
+function signupSheet(t='Criar conta'){sheet(head(t)+`<form id="sf" style="margin-top:12px"><div class="lbl">Email</div><div class="rr"><input type="email" required placeholder="nome@exemplo.pt" aria-label="Email"></div><div class="lbl">Palavra-passe</div><div class="rr"><input type="password" required minlength="6" aria-label="Palavra-passe"></div><label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--ink2)"><input type="checkbox" required style="width:18px;height:18px;margin-top:2px;accent-color:#c9a55a">Confirmo que tenho 18 anos ou mais e aceito os Termos.</label><div class="sact"><button class="btn pr2" type="submit">Continuar</button></div></form>`);
+  $('#sf').addEventListener('submit',e=>{e.preventDefault();closeSheet();toast('Conta criada (demonstração).')})}
+function infoSheet(t,body){sheet(head(t)+`<div class="muted" style="margin-top:12px;font-size:14.5px;line-height:1.65">${body}</div>`)}
+function reviewsSheet(){
+  const all=M.slice(0,6).flatMap((m,i)=>[REV[i%3]].map(r=>({m,r})));
+  sheet(head('Avaliações <em>recentes</em>')+all.map(({m,r})=>`<div class="rv"><header><span><b>${r[0]}</b> sobre <button class="lnk" style="display:inline;width:auto;height:auto" data-open="${m.id}">${esc(m.name)}</button></span><span>${'★'.repeat(r[2])} · ${r[1]}</span></header><p>${esc(r[3])}</p></div>`).join(''));
+}
+function priceSheet(m){
+  const rows=[['30 minutos',null],['1 hora',m.price],['2 horas',Math.round(m.price*1.9)],['Jantar ou evento (até 4 h)',Math.round(m.price*3.4)],['Pernoite',m.price*6],['Viagem (diária)',m.lux?m.price*9:null]];
+  sheet(head(`Valores · <em>${esc(m.name)}</em>`)+`<table class="ptab" style="margin-top:10px">${rows.map(([l,p])=>`<tr><td>${l}</td><td class="${p?'':'na'}">${p?eur(p):'Não realiza'}</td></tr>`).join('')}</table><div class="lbl">Formas de pagamento</div><div class="pays"><span>MB WAY</span><span>Multibanco</span><span>Dinheiro</span><span>Cartão</span></div><div class="sact"><button class="btn wa" data-act="wa" data-id="${m.id}"><span data-i="wa"></span>Marcar pelo WhatsApp</button></div>`);
+}
+function reportSheet(id){
+  const m=M.find(x=>x.id===id);
+  sheet(head('Denunciar '+(m?'perfil':'abuso'))+`<p class="muted">${m?'Sobre o perfil de <b>'+esc(m.name)+'</b>. ':''}A denúncia é anónima e analisada pela equipa em até 24 horas.</p>${['Parece ser menor de idade','Suspeita de exploração ou tráfico','Perfil falso ou fotos de outra pessoa','Burla ou pedido de pagamento antecipado','Outro motivo'].map(r=>`<button class="reason" data-act="reason"><i></i>${r}</button>`).join('')}<p class="muted" style="font-size:12.5px">Em caso de perigo imediato, ligue 112.</p><div class="sact"><button class="btn pr2" data-act="sendreport">Enviar denúncia</button></div>`);
+}
+
+/* plans */
+const PL=$('#plans');
+const per=(p,b)=>Math.round(p.price*(1-BUND[b][2]));
+function renderPlans(){
+  $('#bund').innerHTML=BUND.map(([n,l,d],i)=>`<button role="radio" aria-checked="${S.bund===i}" class="${S.bund===i?'on':''}" data-bund="${i}">${l}${d?`<s>−${Math.round(d*100)}%</s>`:''}</button>`).join('');
+  const [n,l]=BUND[S.bund];
+  $('#plancards').innerHTML=PLANS.map(p=>{const m=per(p,S.bund);return `<div class="plan ${p.best?'best':''}">${p.best?'<span class="rib">Mais procurado</span>':''}<h3>${p.id==='topo'?'<em>Topo</em>':p.name}</h3><div class="pos">${p.pos}</div>
+   <div class="pp">${p.price&&m<p.price?`<del>€${p.price}</del>`:''}€${m}<span>/mês</span></div><div class="bill">${p.price?(n>1?`€${m*n} cobrados a cada ${l}`:'Cobrado mensalmente'):'Sem custos'}</div>
+   <ul class="feat">${p.f.map(x=>`<li>${x}</li>`).join('')}${(p.no||[]).map(x=>`<li class="no">${x}</li>`).join('')}</ul>
+   <button class="btn ${p.best?'pr2':'gh'}" data-act="${p.price?'subscribe':'signup'}" data-plan="${p.id}">${p.price?`Subscrever · €${m}/mês`:'Criar perfil grátis'}</button></div>`}).join('');
+  const demo={...M[0],id:'demo',name:'O seu nome',age:25,hood:'Chiado',price:200,rating:5,reviews:0,photos:3,plan:S.pick,verified:true,online:true,desc:'É assim que o seu cartão aparece na lista com o plano escolhido.'};
+  demo.lux=demo.plan==='topo';
+  $('#prevcard').innerHTML=card(demo).replace('data-open="demo"','').replace(/<div class="ct[\s\S]*$/,'</div></article>');
+  fill(PL);
+}
+function openPlans(){renderPlans();PL.classList.add('open');PL.scrollTop=0;document.body.classList.add('lock');if(location.hash!=='#planos')location.hash='planos'}
+function checkout(id){
+  const p=PLANS.find(x=>x.id===id),[n,l]=BUND[S.bund],m=per(p,S.bund);
+  sheet(head(`Subscrever <em>${p.name}</em>`)+`<div style="margin-top:10px"><div class="sumr"><span>Plano</span><b>${p.name} · ${p.pos.toLowerCase()}</b></div><div class="sumr"><span>Período</span><b>${l}</b></div><div class="sumr"><span>Preço por mês</span><b>€${m}</b></div><div class="sumr tot"><span>Total hoje</span><b>€${m*n}</b></div></div>
+  <p class="muted" style="margin:4px 0 0;font-size:12.5px">Renova automaticamente a cada ${n>1?l:'mês'} por €${m*n}. Cancele quando quiser.</p>
+  <div class="lbl">Pagamento</div><div class="pays sel">${['MB WAY','Cartão','Multibanco'].map(x=>`<button class="${S.pay===x?'on':''}" data-pay="${x}">${x}</button>`).join('')}</div>
+  <label class="chk"><input type="checkbox" id="ck1">Confirmo que tenho 18 anos ou mais, que o perfil foi verificado e que anuncio por conta própria — ninguém gere o meu anúncio nem recebe parte dos meus rendimentos.</label>
+  <div class="sact"><button class="btn pr2" data-act="confirmsub" data-plan="${id}">Confirmar · €${m*n}</button></div>`);
+}
+function closePlans(){PL.classList.remove('open');if(!P.classList.contains('open')&&!sov.classList.contains('open'))document.body.classList.remove('lock')}
+
+/* profile */
+const P=$('#prof'),PF=$('#pfoot');
+function openProfile(id){
+  const m=M.find(x=>x.id===id);if(!m)return;
+  const fav=S.favs.has(m.id);
+  P.innerHTML=`<div class="pgrid"><div class="phero"><div class="track" data-id="${m.id}">${Array.from({length:m.photos},(_,i)=>`<div>${ph(m,i,'p')}</div>`).join('')}</div>
+   <div class="ptop"><button class="glass" data-act="back" aria-label="Voltar">${IC.left}</button><div style="display:flex;gap:8px"><button class="glass ${fav?'on':''}" data-act="fav" data-id="${m.id}" aria-label="Favoritar">${fav?IC.heartf:IC.heart}</button><button class="glass" data-act="share" aria-label="Partilhar">${IC.share}</button></div></div>
+   <div class="quote">${esc(m.tag)}</div><div class="dots">${Array.from({length:m.photos},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>
+  <div class="pinfo"><div class="pid"><div><h2>${esc(m.name)}<small>${m.age} anos</small></h2><div class="meta" style="font-size:13px;margin-top:8px"><span class="loc">${IC.pin} ${esc(m.hood)}, ${esc(m.city)}</span><span class="st"><span class="ico">${IC.star}</span><b>${m.rating.toFixed(1)}</b>(${m.reviews} avaliações)</span></div>
+   <div class="badges">${tierTag(m)}${m.verified?'<span class="tag ver">Identidade verificada</span>':''}${m.online?'<span class="tag onl">Online agora</span>':''}</div></div></div>
+   <div class="qcards"><button class="qc" data-act="prices" data-id="${m.id}"><small>VALORES</small><b>${eur(m.price)}<span>/h</span></b><span>Ver tabela completa →</span></button><div class="qc"><small>LOCALIZAÇÃO</small><b>${esc(m.hood)}</b><span>${esc(m.city)} · local próprio</span></div></div>
+   <div class="psec"><h4>Sobre <em>mim</em></h4><p>Olá, sou a ${esc(m.name)}. ${esc(m.desc)} Atendo apenas com marcação prévia, em ambiente discreto e elegante. Valorizo pontualidade, respeito e boa conversa.</p></div>
+   <div class="psec"><h4>Detalhes</h4><div class="kv"><div><small>Atendimento</small><b>Com hora marcada</b></div><div><small>Disponibilidade</small><b>seg–sáb · 14h–02h</b></div><div><small>Antecedência</small><b>Mínimo 2 horas</b></div><div><small>Idiomas</small><b>${esc(m.langs)}</b></div></div></div>
+   <div class="psec"><h4>Acompanhamento</h4><div class="svc"><span>Jantares e eventos</span><span>Acompanhamento social</span><span>Conversa e companhia</span>${m.lux?'<span>Viagens com marcação prévia</span>':''}</div></div>
+   <div class="psec"><h4>Galeria <em>· ${m.photos} fotos</em></h4><div class="gal">${Array.from({length:Math.min(m.photos,8)},(_,i)=>`<div>${ph(m,i+2,'g')}</div>`).join('')}</div></div>
+   <div class="psec"><h4>Avaliações <em>· ${m.rating.toFixed(1)}</em></h4>${REV.map(r=>`<div class="rv"><header><b>${r[0]}</b><span>${'★'.repeat(r[2])} · ${r[1]}</span></header><p>${esc(r[3])}</p></div>`).join('')}
+   <div class="prompt">Foi atendido por <em>${esc(m.name)}</em>? Deixe a sua avaliação. <button data-act="signup">Registe-se!</button></div></div>
+   <button class="report" data-act="report" data-id="${m.id}">${IC.flag} Denunciar este perfil</button></div></div>`;
+  PF.innerHTML=`<div class="pfi"><div class="pr"><small>A partir de</small><b>${eur(m.price)}<span>/h</span></b></div><button class="btn gh" data-act="copy" data-id="${m.id}" aria-label="Copiar número">${IC.phone}<span class="hide-s">Número</span></button><button class="btn wa" data-act="wa" data-id="${m.id}">${IC.wa}WhatsApp</button></div>`;
+  fill(P);P.classList.add('open');P.scrollTop=0;document.body.classList.add('lock');
+  if(location.hash!=='#'+id)location.hash=id;
+  P.querySelector('[data-act=back]').focus();
+}
+function closeProfile(){P.classList.remove('open');P.innerHTML='';PF.innerHTML='';if(!sov.classList.contains('open'))document.body.classList.remove('lock')}
+function route(){const h=location.hash.slice(1);if(h==='planos'){if(P.classList.contains('open'))closeProfile();openPlans();return}if(PL.classList.contains('open'))closePlans();if(h&&M.some(m=>m.id===h))openProfile(h);else if(P.classList.contains('open'))closeProfile()}
+
+function toggleFav(id){
+  S.favs.has(id)?S.favs.delete(id):S.favs.add(id);store.set('prive.favs',[...S.favs]);
+  const on=S.favs.has(id);
+  document.querySelectorAll(`[data-act=fav][data-id="${id}"]`).forEach(b=>{b.classList.toggle('on',on);b.innerHTML=on?IC.heartf:IC.heart;b.setAttribute('aria-pressed',on)});
+  toast(on?'Adicionada às favoritas':'Removida das favoritas');
+}
+function slide(btn,dir){const t=btn.closest('.media').querySelector('.track');t.scrollBy({left:dir*t.clientWidth,behavior:'smooth'})}
+
+document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('track'))return;const i=Math.round(t.scrollLeft/t.clientWidth);t.parentElement.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]'),chip=e.target.closest('[data-chip]'),hood=e.target.closest('[data-hood]'),tab=e.target.closest('[data-tab]');
+  if(e.target===sov){closeSheet();return}
+  if(e.target.id==='drawer'){$('#drawer').classList.remove('open');return}
+  if(chip){const k=chip.dataset.chip,c=S.chips;const grp=k[0]==='p'?['p1','p2','p3']:k[0]==='a'?['a20','a30']:[];grp.forEach(g=>g!==k&&c.delete(g));c.has(k)?c.delete(k):c.add(k);S.shown=12;render();return}
+  if(hood){hood.classList.toggle('on');return}
+  const bd=e.target.closest('[data-bund]');if(bd){S.bund=+bd.dataset.bund;renderPlans();return}
+  const py=e.target.closest('[data-pay]');if(py){S.pay=py.dataset.pay;sh.querySelectorAll('[data-pay]').forEach(b=>b.classList.toggle('on',b===py));return}
+  if(tab){S.tab=tab.dataset.tab;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tab));S.shown=12;render();return}
+  if(!a){const o=e.target.closest('[data-open]');if(o&&!e.target.closest('[data-stop]')){$('#drawer').classList.remove('open');if(sov.classList.contains('open'))closeSheet();openProfile(o.dataset.open)}return}
+  e.stopPropagation();
+  const id=a.dataset.id,m=M.find(x=>x.id===id),act=a.dataset.act;
+  const go=()=>{$('#drawer').classList.remove('open')};
+  switch(act){
+    case 'menu':$('#drawer').classList.add('open');break;
+    case 'close':go();break;
+    case 'dsec':a.parentElement.classList.toggle('open');break;
+    case 'notif':notifSheet();break;
+    case 'signup':go();closeSheet();signupSheet();break;
+    case 'login':go();closeSheet();signupSheet('Entrar');break;
+    case 'reviews':go();reviewsSheet();break;
+    case 'plans':go();closeSheet();openPlans();break;
+    case 'subscribe':S.pick=a.dataset.plan;renderPlans();checkout(a.dataset.plan);break;
+    case 'confirmsub':if(!$('#ck1').checked){toast('Confirme a declaração para continuar.');break}closeSheet();toast('Subscrição '+PLANS.find(x=>x.id===a.dataset.plan).name+' ativada (demonstração).');break;
+    case 'advertise':go();infoSheet('Anuncie no <em>Privé</em>','Crie o seu perfil em minutos. Antes de publicar, todas as anunciantes enviam documento de identificação e uma selfie de verificação, para confirmar a maioridade e que as fotos são suas. O perfil é gerido apenas por si: preços, disponibilidade e contacto.<div class="sact"><button class="btn pr2" data-act="signup">Começar registo</button></div>');break;
+    case 'verify':go();infoSheet('Como <em>verificamos</em>','Cada anunciante confirma a identidade com documento oficial e selfie em tempo real. O selo “Verificada” só aparece depois dessa análise. Perfis denunciados ficam suspensos até revisão.');break;
+    case 'about':go();infoSheet('Sobre o <em>Privé</em>','Uma montra elegante e discreta para acompanhantes independentes e maiores de idade em Lisboa e Cascais. Não intermediamos encontros nem pagamentos: o contacto é sempre direto entre as partes.');break;
+    case 'support':go();infoSheet('Suporte e <em>ajuda</em>','Fale connosco pelo formulário da área de cliente. Respondemos em dias úteis, das 10h às 19h.');break;
+    case 'terms':go();infoSheet('Termos e <em>privacidade</em>','Utilização reservada a maiores de 18 anos. Os dados são tratados nos termos do RGPD. O texto integral dos Termos de utilização e da Política de privacidade entra aqui.');break;
+    case 'report':go();reportSheet(id);break;
+    case 'reason':sh.querySelectorAll('.reason').forEach(r=>r.classList.toggle('on',r===a));break;
+    case 'sendreport':if(!sh.querySelector('.reason.on')){toast('Escolha um motivo.');break}closeSheet();toast('Denúncia registada. Obrigado.');break;
+    case 'sclose':closeSheet();break;
+    case 'filters':filterSheet();break;
+    case 'freset':S.f={...DEF,hoods:[]};closeSheet();render();break;
+    case 'fapply':readFilters();S.shown=12;closeSheet();render();break;
+    case 'clear':S.chips.clear();S.f={...DEF,hoods:[]};S.q='';S.online=false;$('#q').value='';S.tab='mulheres';document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab==='mulheres'));render();break;
+    case 'sort':S.sort=(S.sort+1)%SORTS.length;render();break;
+    case 'online':S.online=!S.online;S.shown=12;render();break;
+    case 'more':S.shown+=12;render();break;
+    case 'luxo':S.chips.add('top');render();$('#chips').scrollIntoView({behavior:'smooth',block:'start'});break;
+    case 'hot':S.sort=1;render();$('#cards').scrollIntoView({behavior:'smooth',block:'start'});break;
+    case 'home':go();closeSheet();closePlans();if(location.hash)location.hash='';window.scrollTo({top:0,behavior:'smooth'});break;
+    case 'fav':toggleFav(id);break;
+    case 'prev':slide(a,-1);break;
+    case 'next':slide(a,1);break;
+    case 'reveal':S.phone[id]='sh';rerenderContact(id);break;
+    case 'copy':S.phone[id]='cp';rerenderContact(id);try{navigator.clipboard.writeText(m.phone).then(()=>toast('Número copiado'),()=>toast(m.phone))}catch(err){toast(m.phone)}setTimeout(()=>{if(S.phone[id]==='cp'){S.phone[id]='sh';rerenderContact(id)}},1400);break;
+    case 'wa':toast('Demonstração: aqui abre o WhatsApp de '+m.name+'.');break;
+    case 'prices':priceSheet(m);break;
+    case 'share':try{navigator.clipboard.writeText(location.href).then(()=>toast('Ligação copiada'),()=>toast('Copie a ligação na barra de endereço'))}catch(err){toast('Copie a ligação na barra de endereço')}break;
+    case 'back':location.hash='';break;
+  }
+});
+function rerenderContact(id){const c=document.querySelector(`.card[data-open="${id}"] .ct`);if(c){const m=M.find(x=>x.id===id);c.outerHTML=contact(m);fill(document.querySelector(`.card[data-open="${id}"]`))}}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(sov.classList.contains('open'))closeSheet();else if($('#drawer').classList.contains('open'))$('#drawer').classList.remove('open');else if(P.classList.contains('open')||PL.classList.contains('open'))location.hash=''}
+  if(e.key==='Enter'&&e.target.matches('.card'))openProfile(e.target.dataset.open);
+  if(P.classList.contains('open')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!sov.classList.contains('open')){const t=P.querySelector('.track');t&&t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*t.clientWidth,behavior:'smooth'})}
+});
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.shown=12;render()},150)});
+window.addEventListener('hashchange',route);
+
+/* age gate */
+const gate=$('#gate');
+if(store.get('prive.18',false))gate.classList.add('hide');else document.body.classList.add('lock');
+$('#g-yes').addEventListener('click',()=>{store.set('prive.18',true);gate.classList.add('hide');document.body.classList.remove('lock');route()});
+$('#g-no').addEventListener('click',()=>{gate.querySelector('.gbox').innerHTML='<h2>Até breve.</h2><p>Este conteúdo é exclusivo para maiores de 18 anos.</p>'});
+
+fill(document);stories();fill($('#stories'));render();
+if(gate.classList.contains('hide'))route();
+}
+</script>
+</body>
+</html>
