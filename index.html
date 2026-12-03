@@ -325,6 +325,62 @@ footer li button:hover{color:var(--gold2)}
 .pays.sel button{padding:10px 14px;border:1px solid var(--bd);border-radius:8px;font-size:13px;font-weight:700}.pays.sel button.on{border-color:var(--gold);background:var(--goldf);color:var(--gold2)}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--ink2)}.chk input{width:18px;height:18px;margin-top:2px;accent-color:#c9a55a;flex:none}
 @media(min-width:760px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}.how{grid-template-columns:1.3fr 1fr}}
+.vstep{border:1px solid var(--bd2);border-radius:16px;background:var(--card);padding:18px;margin-top:14px}
+.vstep h3{margin:0 0 4px;font:700 19px var(--fd);display:flex;gap:10px;align-items:center}
+.vstep h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid var(--goldl);color:var(--gold2);font:700 13px var(--fd);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.vstep>p{margin:0 0 12px;color:var(--ink2);font-size:13.5px}
+.fgrid2{display:grid;gap:10px}
+.fld label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700;margin-bottom:6px}
+.fld input{width:100%;height:46px;background:var(--input);border:1px solid var(--bd);border-radius:10px;padding:0 12px;font:500 16px var(--fb);color:var(--ink)}
+.fld input:focus{border-color:var(--goldl);outline:0}
+.upg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.up{position:relative;aspect-ratio:4/3;border:1.5px dashed var(--bd);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:12.5px;color:var(--ink2);cursor:pointer;overflow:hidden;background:var(--input);padding:8px}
+.up:hover,.up:focus-within{border-color:var(--gold)}
+.up b{color:var(--ink);font-size:13px}
+.up img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up .ok{position:absolute;top:8px;right:8px;background:#2f8f5b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:5px}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.up.sq{aspect-ratio:1}
+.codebox{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px;border-radius:12px;background:linear-gradient(135deg,#14110a,#241a09);border:1px solid var(--goldl);margin-bottom:12px}
+.codebox .cd{font:700 34px/1 var(--fm);letter-spacing:.18em;color:var(--gold2)}
+.codebox small{display:block;font-size:12px;color:var(--ink2);max-width:260px}
+.demo2{font-size:11.5px;color:var(--ink3);margin-top:10px}
+.mail{border:1px solid var(--bd);border-radius:12px;background:#f4f1ea;color:#1b1a17;padding:14px 16px;font-size:13.5px;margin:16px 0}
+.mail .mh{font-size:12px;color:#6b665c;border-bottom:1px solid #ddd6c8;padding-bottom:8px;margin-bottom:8px;display:grid;gap:2px}
+.mail b{color:#1b1a17}.mail .lk{color:#8a6a2a;text-decoration:underline}
+.okbig{width:72px;height:72px;border-radius:50%;background:rgba(47,143,91,.15);border:1px solid #2f8f5b;color:#5ed18f;display:flex;align-items:center;justify-content:center;margin:20px 0 10px}
+.atabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.atabs button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--bd);font-size:13px;font-weight:700;color:var(--ink2)}
+.atabs button.on{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.arow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px;border:1px solid var(--bd2);border-radius:12px;background:var(--card);margin-top:10px}
+.arow:hover{border-color:var(--goldl)}
+.arow .av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;background:#000}
+.arow .av img,.arow .av svg{width:100%;height:100%;object-fit:cover;display:block}
+.arow .ai{flex:1}.arow .ai b{display:block;font:700 17px var(--fd)}.arow .ai span{font-size:12.5px;color:var(--ink2)}
+.flag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:6px;background:rgba(212,96,74,.15);color:#f08a74;border:1px solid rgba(212,96,74,.4)}
+.stt{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:5px}
+.stt.p{background:var(--goldf);color:var(--gold2)}.stt.a{background:rgba(47,143,91,.18);color:#5ed18f}.stt.r{background:rgba(212,96,74,.15);color:#f08a74}
+.imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.imgs figure{margin:0}.imgs figure>div{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--bd2)}
+.imgs figure>div img,.imgs figure>div svg{width:100%;height:100%;object-fit:cover;display:block}
+.imgs figcaption{font-size:11.5px;color:var(--ink2);margin-top:5px}
+.facts{display:grid;gap:1px;background:var(--bd2);border:1px solid var(--bd2);border-radius:12px;overflow:hidden;margin-top:14px}
+.facts>div{background:var(--card);padding:11px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.facts small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.facts input{height:40px;background:var(--input);border:1px solid var(--bd);border-radius:8px;padding:0 10px;color:var(--ink);font:500 15px var(--fb)}
+.good{color:#5ed18f;font-weight:700}.bad{color:#f08a74;font-weight:700}
+.cklist{display:grid;gap:8px;margin-top:14px}
+.cklist label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--bd);border-radius:10px;font-size:14px;cursor:pointer}
+.cklist input{width:20px;height:20px;accent-color:#c9a55a;flex:none;margin-top:1px}
+.cklist label:has(input:checked){border-color:var(--gold);background:var(--goldf)}
+.rej{display:grid;gap:8px;margin-top:10px}
+.rej select{height:46px;background:var(--input);border:1px solid var(--bd);border-radius:10px;padding:0 10px;color:var(--ink);font:500 15px var(--fb)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.reg{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.reg th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:8px 6px;border-bottom:1px solid var(--bd)}
+.reg td{padding:10px 6px;border-bottom:1px solid var(--bd2)}
+@media(max-width:600px){.reg thead{display:none}.reg tr{display:grid;padding:8px 0;border-bottom:1px solid var(--bd2)}.reg td{border:0;padding:2px 0}.reg td::before{content:attr(data-l)': ';color:var(--ink3);font-size:11px}}
+@media(min-width:760px){.fgrid2{grid-template-columns:repeat(3,minmax(0,1fr))}.upg.four{grid-template-columns:repeat(4,minmax(0,1fr))}.imgs{grid-template-columns:repeat(4,minmax(0,1fr))}.adet{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}}
 @media(min-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){
   .dnav,.pill{display:flex}.menu-b{display:none}
@@ -417,7 +473,7 @@ footer li button:hover{color:var(--gold2)}
       </div>
       <div><h4>Clientes</h4><ul><li><button data-act="signup">Criar conta</button></li><li><button data-act="reviews">Avaliações</button></li><li><button data-act="notif">Alertas de novos perfis</button></li></ul></div>
       <div><h4>Anunciantes</h4><ul><li><button data-act="plans">Anuncie no Privé</button></li><li><button data-act="verify">Como verificamos</button></li><li><button data-act="support">Suporte e ajuda</button></li></ul></div>
-      <div><h4>Segurança</h4><ul><li><button data-act="report">Denunciar abuso</button></li><li><button data-act="terms">Termos e privacidade</button></li></ul></div>
+      <div><h4>Segurança</h4><ul><li><button data-act="report">Denunciar abuso</button></li><li><button data-act="terms">Termos e privacidade</button></li><li><button data-act="admin">Painel da equipa</button></li></ul></div>
     </div>
     <div class="legal">
       <span><b>Apenas maiores de 18 anos.</b> Todos os anunciantes passam por verificação de idade e identidade antes de publicar.</span>
@@ -456,17 +512,20 @@ footer li button:hover{color:var(--gold2)}
     <details><summary>Preciso de verificação para subscrever?</summary><p>Sim. Todos os planos, incluindo o grátis, exigem verificação de idade e identidade antes de o perfil ficar visível.</p></details>
     <details><summary>O Privé fica com parte do que recebo dos clientes?</summary><p>Não. Paga apenas a subscrição do anúncio. O contacto e os pagamentos dos clientes são sempre diretos consigo.</p></details>
   </div>
+  <div class="sact" style="max-width:420px"><button class="btn pr2" data-act="verifyform">Começar: verificar a minha identidade</button></div>
   <p class="demo" style="margin-top:20px">Preços dos planos meramente ilustrativos.</p>
 </div></section>
+<section class="prof" id="verif" aria-label="Verificação de identidade"><div class="wrap pl" id="vfbody"></div></section>
+<section class="prof" id="admin" aria-label="Painel da equipa"><div class="wrap pl" id="adbody"></div></section>
 
 <div class="ov" id="drawer"><aside class="drawer" aria-label="Menu">
   <div class="dh"><button class="ib" data-act="close" aria-label="Fechar" data-i="x"></button><div class="brand" style="font-size:22px"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div><span style="width:44px"></span></div>
   <div class="dbody">
     <div class="dsec acc open"><button class="drow" data-act="dsec"><span data-i="user"></span><span>Registe-se grátis</span><span data-i="down"></span></button>
-      <div class="kids"><button class="kid" data-act="signup"><span><b>Como cliente</b><small>Guarde favoritas, avalie e receba alertas</small></span></button><button class="kid" data-act="plans"><span><b>Como acompanhante</b><small>Crie o seu perfil e seja descoberta</small></span></button></div></div>
+      <div class="kids"><button class="kid" data-act="signup"><span><b>Como cliente</b><small>Guarde favoritas, avalie e receba alertas</small></span></button><button class="kid" data-act="verifyform"><span><b>Como acompanhante</b><small>Crie o seu perfil e seja descoberta</small></span></button></div></div>
     <div class="dsec"><button class="drow" data-act="dsec"><span data-i="login"></span><span>Login</span><span data-i="down"></span></button>
       <div class="kids"><button class="kid" data-act="login"><span><b>Entrar como cliente</b></span></button><button class="kid" data-act="login"><span><b>Entrar como acompanhante</b></span></button></div></div>
-    <div class="dlinks"><button data-act="about">Sobre o Privé</button><button data-act="plans">Anuncie no Privé</button><button data-act="verify">Como verificamos os perfis</button><button data-act="support">Suporte e ajuda</button><button data-act="terms">Termos e privacidade</button></div>
+    <div class="dlinks"><button data-act="about">Sobre o Privé</button><button data-act="plans">Anuncie no Privé</button><button data-act="verifyform">Verificar a minha identidade</button><button data-act="verify">Como verificamos os perfis</button><button data-act="admin">Painel da equipa (demonstração)</button><button data-act="support">Suporte e ajuda</button><button data-act="terms">Termos e privacidade</button></div>
   </div>
   <div class="dfoot"><p>Siga o <em>Privé</em></p><div class="soc"><button>IG</button><button>TT</button><button>X</button><button>TG</button></div><div class="ver">v1.0 · feito com discrição em Lisboa</div></div>
 </aside></div>
@@ -654,7 +713,7 @@ function renderPlans(){
   $('#plancards').innerHTML=PLANS.map(p=>{const m=per(p,S.bund);return `<div class="plan ${p.best?'best':''}">${p.best?'<span class="rib">Mais procurado</span>':''}<h3>${p.id==='topo'?'<em>Topo</em>':p.name}</h3><div class="pos">${p.pos}</div>
    <div class="pp">${p.price&&m<p.price?`<del>€${p.price}</del>`:''}€${m}<span>/mês</span></div><div class="bill">${p.price?(n>1?`€${m*n} cobrados a cada ${l}`:'Cobrado mensalmente'):'Sem custos'}</div>
    <ul class="feat">${p.f.map(x=>`<li>${x}</li>`).join('')}${(p.no||[]).map(x=>`<li class="no">${x}</li>`).join('')}</ul>
-   <button class="btn ${p.best?'pr2':'gh'}" data-act="${p.price?'subscribe':'signup'}" data-plan="${p.id}">${p.price?`Subscrever · €${m}/mês`:'Criar perfil grátis'}</button></div>`}).join('');
+   <button class="btn ${p.best?'pr2':'gh'}" data-act="${p.price?'subscribe':'verifyform'}" data-plan="${p.id}">${p.price?`Subscrever · €${m}/mês`:'Criar perfil grátis'}</button></div>`}).join('');
   const demo={...M[0],id:'demo',name:'O seu nome',age:25,hood:'Chiado',price:200,rating:5,reviews:0,photos:3,plan:S.pick,verified:true,online:true,desc:'É assim que o seu cartão aparece na lista com o plano escolhido.'};
   demo.lux=demo.plan==='topo';
   $('#prevcard').innerHTML=card(demo).replace('data-open="demo"','').replace(/<div class="ct[\s\S]*$/,'</div></article>');
@@ -669,7 +728,145 @@ function checkout(id){
   <label class="chk"><input type="checkbox" id="ck1">Confirmo que tenho 18 anos ou mais, que o perfil foi verificado e que anuncio por conta própria — ninguém gere o meu anúncio nem recebe parte dos meus rendimentos.</label>
   <div class="sact"><button class="btn pr2" data-act="confirmsub" data-plan="${id}">Confirmar · €${m*n}</button></div>`);
 }
-function closePlans(){PL.classList.remove('open');if(!P.classList.contains('open')&&!sov.classList.contains('open'))document.body.classList.remove('lock')}
+function closePlans(){[PL,VFP,ADP].forEach(x=>x.classList.remove('open'));if(!P.classList.contains('open')&&!sov.classList.contains('open'))document.body.classList.remove('lock')}
+
+/* verification (anunciante) */
+const VFP=$('#verif'),ADP=$('#admin');
+const newCode=()=>String(Math.floor(100000+Math.random()*900000));
+const VF={code:newCode(),f:{docf:null,docb:null,selfie:null,ads:[]},done:null};
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ageOf=dob=>{if(!dob)return null;const [y,m,d]=dob.split('-').map(Number),t=new Date();let a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a};
+const fmtD=iso=>{if(!iso)return '—';const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y};
+const addDays=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+function docSVG(v,back){
+  const id='d'+v.id+(back?'b':'f');
+  return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="120" fill="#2a2a33"/><rect x="14" y="18" width="132" height="84" rx="6" fill="#e9e4d8"/><rect x="14" y="18" width="132" height="14" rx="6" fill="#9aa7b4"/><rect x="14" y="26" width="132" height="6" fill="#9aa7b4"/><text x="20" y="28" font-size="6" font-family="Arial" font-weight="700" fill="#fff">DOCUMENTO DE IDENTIFICAÇÃO</text>${back?`<rect x="22" y="42" width="116" height="5" fill="#bdb6a6"/><rect x="22" y="52" width="96" height="5" fill="#bdb6a6"/><rect x="22" y="80" width="116" height="14" fill="#cfc8b8"/><text x="24" y="90" font-size="5.2" font-family="monospace" fill="#5a554b">&lt;&lt;&lt;EXEMPLO&lt;&lt;${esc(v.name).toUpperCase()}&lt;&lt;&lt;</text>`:`<rect x="22" y="40" width="34" height="44" fill="#c7c0b0"/><circle cx="39" cy="55" r="8" fill="#8c8576"/><path d="M27 84c0-10 6-15 12-15s12 5 12 15z" fill="#8c8576"/><text x="64" y="46" font-size="5" font-family="Arial" fill="#6b665c">NOME</text><text x="64" y="53" font-size="6.5" font-family="Arial" font-weight="700" fill="#22211d">${esc(v.name).toUpperCase()}</text><text x="64" y="63" font-size="5" font-family="Arial" fill="#6b665c">NASCIMENTO</text><text x="64" y="70" font-size="6.5" font-family="Arial" font-weight="700" fill="#22211d">${fmtD(v.dob)}</text><text x="104" y="63" font-size="5" font-family="Arial" fill="#6b665c">VALIDADE</text><text x="104" y="70" font-size="6.5" font-family="Arial" font-weight="700" fill="#22211d">${fmtD(v.exp)}</text>`}<text x="80" y="78" font-size="14" font-family="Arial" font-weight="700" fill="#c0563f" opacity=".35" text-anchor="middle" transform="rotate(-14 80 70)">EXEMPLO</text></svg>`;
+}
+function selfieSVG(v){
+  return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sg${v.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${v.pal[0]}"/><stop offset="1" stop-color="${v.pal[2]}"/></linearGradient></defs><rect width="160" height="120" fill="url(#sg${v.id})"/><g fill="#000" opacity=".42"><ellipse cx="62" cy="46" rx="15" ry="18"/><path d="M34 120c0-30 12-48 28-48s28 18 28 48z"/></g><rect x="96" y="40" width="44" height="30" rx="3" fill="#e9e4d8" transform="rotate(-6 118 55)"/><rect x="92" y="78" width="56" height="30" fill="#fbfaf6" transform="rotate(4 120 93)"/><text x="120" y="91" font-size="8" font-family="Arial" font-weight="700" fill="#22211d" text-anchor="middle" transform="rotate(4 120 93)">PRIVÉ</text><text x="120" y="102" font-size="8" font-family="monospace" font-weight="700" fill="#22211d" text-anchor="middle" transform="rotate(4 120 93)">${esc(v.selfieCode||'')}</text></svg>`;
+}
+const img=(url,fallback)=>url?`<img src="${url}" alt="">`:fallback;
+const VQ=[
+ {id:'v1',name:'Mariana',email:'mariana.c@exemplo.pt',phone:'+351 912 004 118',sent:'2026-12-03',status:'pendente',dob:'1998-04-12',exp:'2031-06-30',doc:'Cartão de Cidadão',code:'482913',selfieCode:'482913',flags:[],pal:['#2a1f1a','#5a4030','#b08a66'],imgs:null},
+ {id:'v2',name:'Yasmin',email:'yasmin.r@exemplo.pt',phone:'+351 917 551 290',sent:'2026-12-02',status:'pendente',dob:'1996-09-03',exp:'2029-02-11',doc:'Passaporte',code:'730452',selfieCode:'730452',flags:['O telefone já está associado ao perfil de Larissa'],pal:['#1a2440','#3a4a7a','#7a8ec0'],imgs:null},
+ {id:'v3',name:'Carla',email:'carla.m@exemplo.pt',phone:'+351 936 220 871',sent:'2026-12-01',status:'pendente',dob:'1993-01-20',exp:'2025-11-30',doc:'Título de residência',code:'418193',selfieCode:'481193',flags:[],pal:['#3a1f2a','#7a3a4a','#c07a8a'],imgs:null},
+ {id:'v0',name:'Helena',email:'helena@exemplo.pt',phone:'+351 910 100 200',sent:'2026-11-27',status:'aprovado',dob:'2000-02-14',exp:'2030-08-01',doc:'Cartão de Cidadão',code:'205118',selfieCode:'205118',flags:[],pal:['#3b2418','#7a4a2c','#c08a5c'],imgs:null,decided:'2026-11-28',by:'Júlia'}
+];
+const AD={tab:'pendente',open:null,ck:{}};
+
+function upTile(key,label,hint,sq){
+  const u=key==='ads'?null:VF.f[key];
+  return `<label class="up ${sq?'sq':''}">${u?`<img src="${u}" alt=""><span class="ok">OK</span>`:`<b>${label}</b><span>${hint}</span>`}<input type="file" accept="image/*" data-up="${key}" aria-label="${label}"></label>`;
+}
+function renderVerify(){
+  const b=$('#vfbody');
+  if(VF.done){
+    const v=VF.done;
+    b.innerHTML=`<div class="plhead"><button class="glass" data-act="back" aria-label="Voltar" data-i="left"></button><span></span><span style="width:44px"></span></div>
+    <div class="okbig"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h1>Pedido <em>enviado</em></h1><p class="lead">Obrigado, ${esc(v.name)}. A equipa analisa a sua verificação, normalmente em até 24 horas. O seu perfil só fica visível depois de aprovado.</p>
+    <div class="lbl">Aviso que a Júlia recebeu</div>
+    <div class="mail"><div class="mh"><span><b>Para:</b> julia@prive.pt</span><span><b>Assunto:</b> Nova verificação pendente: ${esc(v.name)}</span></div>Olá Júlia,<br><br>Há um novo pedido de verificação de identidade à espera de análise.<br><br><span class="lk">Abrir no painel da equipa</span><br><br><span style="color:#6b665c;font-size:12px">Por segurança, este e-mail não inclui documentos nem fotografias.</span></div>
+    <div class="sact" style="max-width:520px"><button class="btn gh" data-act="vfnew">Novo pedido</button><button class="btn pr2" data-act="admin">Ver no painel da equipa</button></div>`;
+    fill(b);return;
+  }
+  b.innerHTML=`<div class="plhead"><button class="glass" data-act="back" aria-label="Voltar" data-i="left"></button><div class="brand" style="font-size:22px"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div><span style="width:44px"></span></div>
+  <h1>Verifique a sua <em>identidade</em></h1>
+  <p class="lead">Todos os perfis são verificados antes de serem publicados. Leva cerca de 3 minutos. Os documentos são vistos apenas pela equipa de verificação e apagados 30 dias após a decisão.</p>
+  <form id="vff" novalidate>
+  <div class="vstep"><h3><i>1</i>Os seus dados</h3><p>O nome artístico aparece no anúncio. O e-mail e o telefone servem só para contacto da equipa.</p>
+    <div class="fgrid2"><div class="fld"><label for="vf-name">Nome artístico</label><input id="vf-name" required autocomplete="off"></div><div class="fld"><label for="vf-email">E-mail</label><input id="vf-email" type="email" required></div><div class="fld"><label for="vf-phone">Telefone</label><input id="vf-phone" type="tel" required inputmode="tel" placeholder="+351"></div></div></div>
+  <div class="vstep"><h3><i>2</i>Documento de identificação</h3><p>Cartão de Cidadão, título de residência ou passaporte, dentro da validade. Fotografe sem reflexos e com os quatro cantos visíveis.</p>
+    <div class="upg">${upTile('docf','Frente','Toque para fotografar ou escolher')}${upTile('docb','Verso','Não necessário no passaporte')}</div></div>
+  <div class="vstep"><h3><i>3</i>Selfie com o documento</h3><p>Escreva num papel a palavra PRIVÉ e o código abaixo. Tire uma selfie a segurar o documento junto ao rosto e o papel visível.</p>
+    <div class="codebox"><div class="cd">${VF.code}</div><small>O código é único para este pedido e impede o uso de fotografias antigas.</small></div>
+    <div class="upg"><div>${upTile('selfie','Selfie','Rosto, documento e papel com o código visíveis')}</div></div></div>
+  <div class="vstep"><h3><i>4</i>Fotos do anúncio</h3><p>Até 6 fotos. A equipa confirma que mostram a mesma pessoa da selfie.</p>
+    <div class="upg four">${VF.f.ads.map((u,i)=>`<label class="up sq"><img src="${u}" alt=""><span class="ok">${i+1}</span></label>`).join('')}${VF.f.ads.length<6?`<label class="up sq"><b>Adicionar</b><span>${VF.f.ads.length}/6</span><input type="file" accept="image/*" multiple data-up="ads" aria-label="Adicionar fotos do anúncio"></label>`:''}</div></div>
+  <div class="vstep"><label class="chk" style="margin:0"><input type="checkbox" id="vf-ok">Declaro que tenho 18 anos ou mais, que as fotos são minhas e que anuncio por conta própria — ninguém gere o meu anúncio nem recebe parte dos meus rendimentos.</label>
+    <div class="sact" style="max-width:420px"><button class="btn pr2" type="submit">Enviar para verificação</button></div>
+    <p class="demo2">Demonstração: as imagens escolhidas ficam apenas neste navegador e não são enviadas para nenhum servidor.</p></div>
+  </form>`;
+  fill(b);
+  const keep=VF.form||{};['name','email','phone'].forEach(k=>{const el=$('#vf-'+k);el.value=keep[k]||'';el.addEventListener('input',()=>{(VF.form=VF.form||{})[k]=el.value})});
+  $('#vff').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=$('#vf-name').value.trim(),email=$('#vf-email').value.trim(),phone=$('#vf-phone').value.trim();
+    const miss=[];if(!name)miss.push('nome');if(!/^\S+@\S+\.\S+$/.test(email))miss.push('e-mail');if(phone.replace(/\D/g,'').length<9)miss.push('telefone');if(!VF.f.docf)miss.push('frente do documento');if(!VF.f.selfie)miss.push('selfie');if(!VF.f.ads.length)miss.push('fotos do anúncio');if(!$('#vf-ok').checked)miss.push('declaração');
+    if(miss.length){toast('Falta: '+miss.join(', ')+'.');return}
+    const v={id:'u'+Date.now(),name,email,phone,sent:todayISO(),status:'pendente',dob:'',exp:'',doc:'',code:VF.code,selfieCode:null,flags:[],pal:['#2a2540','#5a3f7a','#a07ec0'],imgs:{docf:VF.f.docf,docb:VF.f.docb,selfie:VF.f.selfie,ads:VF.f.ads.slice()}};
+    const dup=M.find(m=>m.phone.replace(/\D/g,'')===phone.replace(/\D/g,''));if(dup)v.flags.push('O telefone já está associado ao perfil de '+dup.name);
+    VQ.unshift(v);VF.done=v;VF.form={};VF.f={docf:null,docb:null,selfie:null,ads:[]};VF.code=newCode();renderVerify();VFP.scrollTop=0;
+  });
+}
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t.matches||!t.matches('[data-up]'))return;
+  const k=t.dataset.up,files=[...t.files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;
+  if(k==='ads')files.slice(0,6-VF.f.ads.length).forEach(f=>VF.f.ads.push(URL.createObjectURL(f)));else VF.f[k]=URL.createObjectURL(files[0]);
+  const y=VFP.scrollTop;renderVerify();VFP.scrollTop=y;
+});
+
+/* admin (Júlia) */
+function vRow(v){
+  const th=v.imgs&&v.imgs.selfie?`<img src="${v.imgs.selfie}" alt="">`:selfieSVG(v);
+  const exp=v.exp&&v.exp<todayISO(),a=ageOf(v.dob),warn=v.flags.length+(exp?1:0)+(v.selfieCode&&v.selfieCode!==v.code?1:0)+(a!==null&&a<18?1:0);
+  const st={pendente:['p','Pendente'],aprovado:['a','Aprovado'],recusado:['r','Recusado']}[v.status];
+  return `<button class="arow" data-vopen="${v.id}"><span class="av">${th}</span><span class="ai"><b>${esc(v.name)}</b><span>Enviado em ${fmtD(v.sent)} · ${esc(v.doc||'documento por indicar')}</span></span>${warn&&v.status==='pendente'?`<span class="flag">${warn} alerta${warn>1?'s':''}</span>`:''}<span class="stt ${st[0]}">${st[1]}</span></button>`;
+}
+function renderAdmin(){
+  const b=$('#adbody'),cnt=k=>VQ.filter(v=>v.status===k).length;
+  const head=`<div class="plhead"><button class="glass" data-act="${AD.open?'adlist':'back'}" aria-label="Voltar" data-i="left"></button><div class="brand" style="font-size:22px"><span class="mk" data-i="mark"></span><span>priv<em>é</em></span></div><span class="stt p">Júlia</span></div>`;
+  if(!AD.open){
+    const L=VQ.filter(v=>v.status===AD.tab);
+    let body=L.length&&AD.tab==='pendente'?L.map(vRow).join(''):L.length?'':`<p class="muted" style="padding:20px 0">Nada por aqui.</p>`;
+    if(AD.tab!=='pendente'&&L.length)body+=`<p class="muted" style="margin:14px 0 0">Registo das decisões. Os documentos e as selfies são apagados 30 dias após cada decisão.</p><table class="reg"><thead><tr><th>Nome</th><th>Decisão</th><th>Por</th><th>Documento</th><th>${AD.tab==='aprovado'?'Maioridade':'Motivo'}</th><th>Imagens apagadas em</th></tr></thead><tbody>${L.map(v=>`<tr><td data-l="Nome">${esc(v.name)}</td><td data-l="Decisão">${fmtD(v.decided)}</td><td data-l="Por">${esc(v.by)}</td><td data-l="Documento">${esc(v.doc)}</td><td data-l="${AD.tab==='aprovado'?'Maioridade':'Motivo'}">${AD.tab==='aprovado'?'Confirmada':esc(v.reason||'')}</td><td data-l="Imagens apagadas em">${fmtD(addDays(v.decided,30))}</td></tr>`).join('')}</tbody></table>`;
+    b.innerHTML=head+`<h1>Painel da <em>equipa</em></h1><p class="lead">Verificações de identidade das anunciantes. Nenhum perfil é publicado sem aprovação aqui.</p>
+    <div class="atabs" role="tablist">${[['pendente','Pendentes'],['aprovado','Aprovados'],['recusado','Recusados']].map(([k,l])=>`<button class="${AD.tab===k?'on':''}" data-atab="${k}" role="tab" aria-selected="${AD.tab===k}">${l} (${cnt(k)})</button>`).join('')}</div>${body}
+    <p class="demo2">Demonstração: pedidos e documentos de exemplo. As decisões não são guardadas ao recarregar a página.</p>`;
+    fill(b);return;
+  }
+  const v=VQ.find(x=>x.id===AD.open);const ck=AD.ck[v.id]||(AD.ck[v.id]={});
+  const im=v.imgs||{};const pend=v.status==='pendente';
+  const a=ageOf(v.dob),expd=v.exp?v.exp<todayISO():null;
+  const codeOk=v.selfieCode?v.selfieCode===v.code:null;
+  const CK=[['age','A data de nascimento mostra 18 anos ou mais'],['valid','O documento está dentro da validade e sem rasuras ou montagem'],['face','O rosto é o mesmo no documento, na selfie e nas fotos do anúncio'],['code','O código na selfie é '+v.code],['contact','O e-mail e o telefone não estão ligados a outros perfis']];
+  const all=CK.every(([k])=>ck[k]);
+  b.innerHTML=head+`<h1>${esc(v.name)} <span class="stt ${{pendente:'p',aprovado:'a',recusado:'r'}[v.status]}" style="vertical-align:middle">${v.status}</span></h1>
+  <p class="muted">Enviado em ${fmtD(v.sent)} · ${esc(v.email)} · ${esc(v.phone)}</p>
+  ${v.flags.map(f=>`<p style="margin:8px 0 0"><span class="flag">${esc(f)}</span></p>`).join('')}
+  <div class="adet"><div>
+    <div class="lbl">Imagens enviadas</div>
+    <div class="imgs"><figure><div>${img(im.docf,docSVG(v,0))}</div><figcaption>Documento · frente</figcaption></figure><figure><div>${img(im.docb,docSVG(v,1))}</div><figcaption>Documento · verso</figcaption></figure><figure><div>${img(im.selfie,selfieSVG(v))}</div><figcaption>Selfie com código</figcaption></figure>${(im.ads&&im.ads.length?im.ads:[null,null]).slice(0,4).map((u,i)=>`<figure><div>${u?`<img src="${u}" alt="">`:ph({id:v.id,pal:v.pal,sil:i},i,'a')}</div><figcaption>Foto do anúncio ${i+1}</figcaption></figure>`).join('')}</div>
+    <div class="facts">
+      <div><small>Tipo de documento</small>${pend?`<input id="ad-doc" value="${esc(v.doc)}" placeholder="Ex.: Cartão de Cidadão" aria-label="Tipo de documento">`:`<b>${esc(v.doc)}</b>`}</div>
+      <div><small>Data de nascimento</small><span>${pend?`<input id="ad-dob" type="date" value="${v.dob}" aria-label="Data de nascimento">`:fmtD(v.dob)} ${a===null?'<span class="muted">copie do documento</span>':a>=18?`<span class="good">${a} anos</span>`:`<span class="bad">${a} anos · menor de idade</span>`}</span></div>
+      <div><small>Validade</small><span>${pend?`<input id="ad-exp" type="date" value="${v.exp}" aria-label="Validade do documento">`:fmtD(v.exp)} ${expd===null?'<span class="muted">copie do documento</span>':expd?'<span class="bad">expirado</span>':'<span class="good">válido</span>'}</span></div>
+      <div><small>Código esperado na selfie</small><span><b style="font-family:var(--fm);color:var(--gold2)">${v.code}</b> ${codeOk===null?'<span class="muted">confira na foto</span>':codeOk?'<span class="good">confere</span>':`<span class="bad">na foto: ${esc(v.selfieCode)}</span>`}</span></div>
+    </div>
+  </div><div>
+    ${pend?`<div class="lbl">Pontos a conferir</div><div class="cklist">${CK.map(([k,l])=>`<label><input type="checkbox" data-ck="${k}" ${ck[k]?'checked':''}>${esc(l)}</label>`).join('')}</div>
+    <div class="sact"><button class="btn pr2" data-act="vapprove" ${all?'':'disabled'}>Aprovar e publicar</button></div>
+    <div class="rej"><div class="lbl" style="margin-top:14px">Ou recusar</div><select id="ad-reason" aria-label="Motivo da recusa"><option value="">Escolha o motivo…</option><option>Dúvida sobre a idade</option><option>Documento expirado ou ilegível</option><option>Código da selfie não confere</option><option>Rosto diferente nas fotos</option><option>Sinais de que outra pessoa gere o anúncio</option><option>Outro motivo</option></select><button class="btn gh" data-act="vreject">Recusar pedido</button></div>
+    <p class="demo2">Em suspeita de menor de idade ou de exploração, recuse e comunique o caso à PSP ou ligue 112.</p>`
+    :`<div class="box" style="border:1px solid var(--bd2);border-radius:12px;padding:16px;margin-top:30px"><p style="margin:0 0 6px"><b>${v.status==='aprovado'?'Aprovado':'Recusado'}</b> em ${fmtD(v.decided)} por ${esc(v.by)}${v.reason?' · '+esc(v.reason):''}.</p><p class="muted" style="margin:0">O documento e a selfie são apagados em ${fmtD(addDays(v.decided,30))}. Fica apenas este registo.</p></div>`}
+  </div></div>`;
+  fill(b);
+  if(pend){
+    const sync=()=>{v.doc=$('#ad-doc').value;v.dob=$('#ad-dob').value;v.exp=$('#ad-exp').value};
+    ['#ad-doc','#ad-dob','#ad-exp'].forEach(q=>$(q).addEventListener('change',()=>{sync();const y=ADP.scrollTop;renderAdmin();ADP.scrollTop=y}));
+    b.querySelectorAll('[data-ck]').forEach(c=>c.addEventListener('change',()=>{ck[c.dataset.ck]=c.checked;b.querySelector('[data-act=vapprove]').disabled=!CK.every(([k])=>ck[k])}));
+  }
+}
+function openVerify(){renderVerify();VFP.classList.add('open');VFP.scrollTop=0;document.body.classList.add('lock')}
+function openAdmin(){renderAdmin();ADP.classList.add('open');ADP.scrollTop=0;document.body.classList.add('lock')}
+function decide(ok){
+  const v=VQ.find(x=>x.id===AD.open);
+  if(ok){const a=ageOf(v.dob);if(a===null||a<18){toast('Indique uma data de nascimento com 18 anos ou mais.');return}if(!v.exp||v.exp<todayISO()){toast('O documento tem de estar dentro da validade.');return}}
+  else{const r=$('#ad-reason').value;if(!r){toast('Escolha o motivo da recusa.');return}v.reason=r}
+  v.status=ok?'aprovado':'recusado';v.decided=todayISO();v.by='Júlia';
+  toast(ok?v.name+' aprovada · perfil publicado com selo Verificada':'Pedido de '+v.name+' recusado');
+  AD.open=null;AD.tab=v.status;renderAdmin();ADP.scrollTop=0;
+}
 
 /* profile */
 const P=$('#prof'),PF=$('#pfoot');
@@ -695,7 +892,9 @@ function openProfile(id){
   P.querySelector('[data-act=back]').focus();
 }
 function closeProfile(){P.classList.remove('open');P.innerHTML='';PF.innerHTML='';if(!sov.classList.contains('open'))document.body.classList.remove('lock')}
-function route(){const h=location.hash.slice(1);if(h==='planos'){if(P.classList.contains('open'))closeProfile();openPlans();return}if(PL.classList.contains('open'))closePlans();if(h&&M.some(m=>m.id===h))openProfile(h);else if(P.classList.contains('open'))closeProfile()}
+const goPage=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+const PAGES={planos:[()=>PL,()=>openPlans()],verificar:[()=>VFP,()=>openVerify()],painel:[()=>ADP,()=>openAdmin()]};
+function route(){const h=location.hash.slice(1);if(PAGES[h]){if(P.classList.contains('open'))closeProfile();Object.keys(PAGES).forEach(k=>k!==h&&PAGES[k][0]().classList.remove('open'));PAGES[h][1]();return}closePlans();if(h&&M.some(m=>m.id===h))openProfile(h);else if(P.classList.contains('open'))closeProfile()}
 
 function toggleFav(id){
   S.favs.has(id)?S.favs.delete(id):S.favs.add(id);store.set('prive.favs',[...S.favs]);
@@ -713,6 +912,8 @@ document.addEventListener('click',e=>{
   if(e.target.id==='drawer'){$('#drawer').classList.remove('open');return}
   if(chip){const k=chip.dataset.chip,c=S.chips;const grp=k[0]==='p'?['p1','p2','p3']:k[0]==='a'?['a20','a30']:[];grp.forEach(g=>g!==k&&c.delete(g));c.has(k)?c.delete(k):c.add(k);S.shown=12;render();return}
   if(hood){hood.classList.toggle('on');return}
+  const vo=e.target.closest('[data-vopen]');if(vo){AD.open=vo.dataset.vopen;renderAdmin();ADP.scrollTop=0;return}
+  const at=e.target.closest('[data-atab]');if(at){AD.tab=at.dataset.atab;renderAdmin();return}
   const bd=e.target.closest('[data-bund]');if(bd){S.bund=+bd.dataset.bund;renderPlans();return}
   const py=e.target.closest('[data-pay]');if(py){S.pay=py.dataset.pay;sh.querySelectorAll('[data-pay]').forEach(b=>b.classList.toggle('on',b===py));return}
   if(tab){S.tab=tab.dataset.tab;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tab));S.shown=12;render();return}
@@ -728,11 +929,17 @@ document.addEventListener('click',e=>{
     case 'signup':go();closeSheet();signupSheet();break;
     case 'login':go();closeSheet();signupSheet('Entrar');break;
     case 'reviews':go();reviewsSheet();break;
-    case 'plans':go();closeSheet();openPlans();break;
+    case 'plans':go();closeSheet();goPage('planos');break;
+    case 'verifyform':go();closeSheet();VF.done=null;goPage('verificar');break;
+    case 'vfnew':VF.done=null;renderVerify();VFP.scrollTop=0;break;
+    case 'admin':go();closeSheet();AD.open=null;AD.tab='pendente';goPage('painel');break;
+    case 'adlist':AD.open=null;renderAdmin();ADP.scrollTop=0;break;
+    case 'vapprove':decide(true);break;
+    case 'vreject':decide(false);break;
     case 'subscribe':S.pick=a.dataset.plan;renderPlans();checkout(a.dataset.plan);break;
-    case 'confirmsub':if(!$('#ck1').checked){toast('Confirme a declaração para continuar.');break}closeSheet();toast('Subscrição '+PLANS.find(x=>x.id===a.dataset.plan).name+' ativada (demonstração).');break;
+    case 'confirmsub':if(!$('#ck1').checked){toast('Confirme a declaração para continuar.');break}closeSheet();toast('Subscrição '+PLANS.find(x=>x.id===a.dataset.plan).name+' ativada (demonstração). Falta verificar a identidade.');VF.done=null;goPage('verificar');break;
     case 'advertise':go();infoSheet('Anuncie no <em>Privé</em>','Crie o seu perfil em minutos. Antes de publicar, todas as anunciantes enviam documento de identificação e uma selfie de verificação, para confirmar a maioridade e que as fotos são suas. O perfil é gerido apenas por si: preços, disponibilidade e contacto.<div class="sact"><button class="btn pr2" data-act="signup">Começar registo</button></div>');break;
-    case 'verify':go();infoSheet('Como <em>verificamos</em>','Cada anunciante confirma a identidade com documento oficial e selfie em tempo real. O selo “Verificada” só aparece depois dessa análise. Perfis denunciados ficam suspensos até revisão.');break;
+    case 'verify':go();infoSheet('Como <em>verificamos</em>','Cada anunciante envia o documento de identificação e uma selfie a segurar o documento, com um código único escrito num papel. A equipa confere a idade, a validade do documento e se o rosto é o mesmo nas fotos do anúncio. Só depois o perfil é publicado, com o selo “Verificada”. Os documentos são apagados 30 dias após a decisão.<div class="sact"><button class="btn pr2" data-act="verifyform">Verificar a minha identidade</button></div>');break;
     case 'about':go();infoSheet('Sobre o <em>Privé</em>','Uma montra elegante e discreta para acompanhantes independentes e maiores de idade em Lisboa e Cascais. Não intermediamos encontros nem pagamentos: o contacto é sempre direto entre as partes.');break;
     case 'support':go();infoSheet('Suporte e <em>ajuda</em>','Fale connosco pelo formulário da área de cliente. Respondemos em dias úteis, das 10h às 19h.');break;
     case 'terms':go();infoSheet('Termos e <em>privacidade</em>','Utilização reservada a maiores de 18 anos. Os dados são tratados nos termos do RGPD. O texto integral dos Termos de utilização e da Política de privacidade entra aqui.');break;
@@ -763,7 +970,7 @@ document.addEventListener('click',e=>{
 });
 function rerenderContact(id){const c=document.querySelector(`.card[data-open="${id}"] .ct`);if(c){const m=M.find(x=>x.id===id);c.outerHTML=contact(m);fill(document.querySelector(`.card[data-open="${id}"]`))}}
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(sov.classList.contains('open'))closeSheet();else if($('#drawer').classList.contains('open'))$('#drawer').classList.remove('open');else if(P.classList.contains('open')||PL.classList.contains('open'))location.hash=''}
+  if(e.key==='Escape'){if(sov.classList.contains('open'))closeSheet();else if($('#drawer').classList.contains('open'))$('#drawer').classList.remove('open');else if(P.classList.contains('open')||PL.classList.contains('open')||VFP.classList.contains('open')||ADP.classList.contains('open'))location.hash=''}
   if(e.key==='Enter'&&e.target.matches('.card'))openProfile(e.target.dataset.open);
   if(P.classList.contains('open')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!sov.classList.contains('open')){const t=P.querySelector('.track');t&&t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*t.clientWidth,behavior:'smooth'})}
 });
